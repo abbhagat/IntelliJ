@@ -53,7 +53,7 @@ public class Util {
     );
 
     List<OrderLineItem> restaurantOrderItems = List.of(
-        new OrderLineItem("Pizza", 2, new BigDecimal("12.00")),
+        new OrderLineItem("Pizza",  2, new BigDecimal("12.00")),
         new OrderLineItem("Coffee", 1, new BigDecimal("3.00"))
     );
 

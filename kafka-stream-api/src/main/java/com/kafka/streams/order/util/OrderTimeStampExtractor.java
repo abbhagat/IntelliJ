@@ -28,7 +28,7 @@ public class OrderTimeStampExtractor implements TimestampExtractor {
 
   private long convertToInstantFromIST(LocalDateTime orderDateTime) {
     return orderDateTime.atZone(ZoneId.of("Asia/Kolkata"))
-        .toInstant()
-        .toEpochMilli();
+                        .toInstant()
+                        .toEpochMilli();
   }
 }
