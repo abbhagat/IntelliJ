@@ -1,20 +1,14 @@
 package com.kafka.streams.order.serdes;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.common.serialization.Deserializer;
-
 import java.io.IOException;
+import static com.kafka.streams.order.util.Util.objectMapper;
 
 @Slf4j
 public class JsonDeserializer<T> implements Deserializer<T> {
 
   private final Class<T> destinationClass;
-  private final ObjectMapper objectMapper = new ObjectMapper()
-      .registerModule(new JavaTimeModule())
-      .configure(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS, false);
 
   public JsonDeserializer(Class<T> destinationClass) {
     this.destinationClass = destinationClass;
