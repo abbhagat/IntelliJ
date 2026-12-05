@@ -34,9 +34,9 @@ public class GreetingsTopology {
                                                .peek((key, value) -> log.info("Key : {} Value : {}", key, value))
                                                .flatMapValues(value -> {
                                                  List<String> newValues = List.of(value.split(""));
-                                                 List<String> result = newValues.stream()
-                                                     .map(String::toUpperCase)
-                                                     .collect(Collectors.toList());
+                                                 List<String> result    = newValues.stream()
+                                                                                   .map(String::toUpperCase)
+                                                                                   .collect(Collectors.toList());
                                                  return result;
                                                });
     modifiedStream.print(Printed.<String, String>toSysOut().withLabel("modifiedStream"));
@@ -44,8 +44,8 @@ public class GreetingsTopology {
                                                 .flatMapValues((key, value) -> {
                                                   List<String> newValues = List.of(value.split(""));
                                                   List<String> result = newValues.stream()
-                                                      .map(String::toUpperCase)
-                                                      .collect(Collectors.toList());
+                                                                                 .map(String::toUpperCase)
+                                                                                 .collect(Collectors.toList());
                                                   return result;
                                                 });
     modifiedStream2.print(Printed.<String, String>toSysOut().withLabel("modifiedStream2"));
