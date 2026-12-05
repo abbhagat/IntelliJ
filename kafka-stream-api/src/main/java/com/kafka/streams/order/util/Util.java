@@ -25,8 +25,8 @@ public class Util {
 
   public static List<Store> getStoresList() {
     Address address1 = new Address("1234 Street 1 ", "", "City1", "State1", "12345");
-    Store store1     = new Store("store_1234", address1, "1234567890");
     Address address2 = new Address("1234 Street 2 ", "", "City2", "State2", "541321");
+    Store store1     = new Store("store_1234", address1, "1234567890");
     Store store2     = new Store("store_4567", address2, "0987654321");
     return List.of(store1, store2);
   }
