@@ -4,10 +4,8 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.kafka.streams.order.model.Greeting;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.clients.producer.RecordMetadata;
-
 import java.time.LocalDateTime;
 import java.util.List;
-
 import static com.kafka.streams.order.launcher.TopicUtil.GREETING_SPANISH_TOPIC;
 import static com.kafka.streams.order.launcher.TopicUtil.GREETING_TOPIC;
 import static com.kafka.streams.order.producer.ProducerUtil.publishMessageSync;
@@ -23,11 +21,11 @@ public class GreetingMockDataProducer {
     englishGreetings = List.of(
         new Greeting("Hello, Good Morning!", LocalDateTime.now()),
         new Greeting("Hello, Good Evening!", LocalDateTime.now()),
-        new Greeting("Hello, Good Night!", LocalDateTime.now())
+        new Greeting("Hello, Good Night!",   LocalDateTime.now())
     );
     spanishGreetings = List.of(
-        new Greeting("¡Hola buenos dias!", LocalDateTime.now()),
-        new Greeting("¡Hola buenas tardes!", LocalDateTime.now()),
+        new Greeting("¡Hola buenos dias!",    LocalDateTime.now()),
+        new Greeting("¡Hola buenas tardes!",  LocalDateTime.now()),
         new Greeting("¡Hola, buenas noches!", LocalDateTime.now())
     );
   }

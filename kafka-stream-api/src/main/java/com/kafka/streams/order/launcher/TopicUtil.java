@@ -21,12 +21,12 @@ public class TopicUtil {
   private static final int numPartitions = 3;
   private static final short replicationFactor = 3;
 
-  public static void createTopics(Properties brokerConfig, List<String> topicsNameList) {
-    try (AdminClient admin = AdminClient.create(brokerConfig)) {
+  public static void createTopics(Properties properties, List<String> topicsNameList) {
+    try (AdminClient admin = AdminClient.create(properties)) {
       List<NewTopic> newTopics = topicsNameList
-          .stream()
-          .map(topicName -> new NewTopic(topicName, numPartitions, replicationFactor))
-          .collect(Collectors.toList());
+                                   .stream()
+                                   .map(topicName -> new NewTopic(topicName, numPartitions, replicationFactor))
+                                   .collect(Collectors.toList());
       CreateTopicsResult createTopicResult = admin.createTopics(newTopics);
       try {
         createTopicResult.all().get();

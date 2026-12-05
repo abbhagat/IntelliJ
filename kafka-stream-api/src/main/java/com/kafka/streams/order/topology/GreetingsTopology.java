@@ -10,10 +10,8 @@ import org.apache.kafka.streams.kstream.Consumed;
 import org.apache.kafka.streams.kstream.KStream;
 import org.apache.kafka.streams.kstream.Printed;
 import org.apache.kafka.streams.kstream.Produced;
-
 import java.util.List;
 import java.util.stream.Collectors;
-
 import static com.kafka.streams.order.launcher.TopicUtil.*;
 
 @Slf4j
@@ -24,39 +22,32 @@ public class GreetingsTopology {
   public static Topology buildTopology() {
 
     KStream<String, String> greetingStream = streamsBuilder.stream(GREETING_TOPIC);  // Default Serdes in effect
-//    greetingStream.print(Printed.<String, String>toSysOut().withLabel("greetingsStream"));
+    greetingStream.print(Printed.<String, String>toSysOut().withLabel("greetingsStream"));
 
     KStream<String, String> greetingSpanish = streamsBuilder.stream(GREETING_SPANISH_TOPIC);  // Default Serdes in effect
-//    greetingSpanish.print(Printed.<String, String>toSysOut().withLabel("greetingSpanish"));
+    greetingSpanish.print(Printed.<String, String>toSysOut().withLabel("greetingSpanish"));
 
     KStream<String, String> mergedStream = greetingStream.merge(greetingSpanish);
 
     KStream<String, String> modifiedStream = mergedStream
-        .filter((key, value) -> value.length() > 5)
-        .peek((key, value) -> log.info("Key : {} Value : {}", key, value))
-        .flatMapValues(value -> {
-          List<String> newValues = List.of(value.split(""));
-          List<String> result = newValues.stream()
-              .map(String::toUpperCase)
-              .collect(Collectors.toList());
-          return result;
-        });
+                                               .filter((key, value) -> value.length() > 5)
+                                               .peek((key, value) -> log.info("Key : {} Value : {}", key, value))
+                                               .flatMapValues(value -> {
+                                                 List<String> newValues = List.of(value.split(""));
+                                                 List<String> result = newValues.stream()
+                                                     .map(String::toUpperCase)
+                                                     .collect(Collectors.toList());
+                                                 return result;
+                                               });
     modifiedStream.print(Printed.<String, String>toSysOut().withLabel("modifiedStream"));
-//                                                .flatMap((key, value) -> {
-//                                                  List<String> newValues = List.of(value.split(""));
-//                                                  List<KeyValue<String, String>> result = newValues.stream()
-//                                                                                             .map(val -> KeyValue.pair(key.toUpperCase(), val.toUpperCase()))
-//                                                                                             .collect(Collectors.toList());
-//                                                  return result;
-//                                                });
     KStream<String, String> modifiedStream2 = greetingStream
-        .flatMapValues((key, value) -> {
-          List<String> newValues = List.of(value.split(""));
-          List<String> result = newValues.stream()
-              .map(String::toUpperCase)
-              .collect(Collectors.toList());
-          return result;
-        });
+                                                .flatMapValues((key, value) -> {
+                                                  List<String> newValues = List.of(value.split(""));
+                                                  List<String> result = newValues.stream()
+                                                      .map(String::toUpperCase)
+                                                      .collect(Collectors.toList());
+                                                  return result;
+                                                });
     modifiedStream2.print(Printed.<String, String>toSysOut().withLabel("modifiedStream2"));
     modifiedStream2.to(GREETING_UPPERCASE_TOPIC);  // Default Serdes in effect
 //  modifiedStream.to(GREETING_UPPERCASE, Produced.with(Serdes.String(), Serdes.String()));
