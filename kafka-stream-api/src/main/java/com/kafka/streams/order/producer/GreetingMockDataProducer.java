@@ -31,27 +31,29 @@ public class GreetingMockDataProducer {
   }
 
   private static void publishEnglishGreetings() {
-    englishGreetings.forEach(greeting -> {
+    for (int i = 0; i < englishGreetings.size(); i++) {
       try {
+        Greeting greeting = englishGreetings.get(i);
         String greetingJSON = objectMapper.writeValueAsString(greeting);
-        RecordMetadata recordMetaData = publishMessageSync(GREETING_TOPIC, null, greetingJSON);
+        RecordMetadata recordMetaData = publishMessageSync(GREETING_TOPIC, "E" + i, greetingJSON);
         log.info("Published the Greetings message : {} ", recordMetaData);
       } catch (JsonProcessingException e) {
         throw new RuntimeException(e);
       }
-    });
+    }
   }
 
   private static void publishSpanishGreetings() {
-    spanishGreetings.forEach(greeting -> {
+    for (int i = 0; i < spanishGreetings.size(); i++) {
       try {
+        Greeting greeting = spanishGreetings.get(i);
         String greetingJSON = objectMapper.writeValueAsString(greeting);
-        RecordMetadata recordMetaData = publishMessageSync(GREETING_SPANISH_TOPIC, null, greetingJSON);
+        RecordMetadata recordMetaData = publishMessageSync(GREETING_SPANISH_TOPIC, "S" + i, greetingJSON);
         log.info("Published the Greetings message : {} ", recordMetaData);
       } catch (JsonProcessingException e) {
         throw new RuntimeException(e);
       }
-    });
+    }
   }
 
   public static void main(String[] args) {
