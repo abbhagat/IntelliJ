@@ -33,34 +33,34 @@ public class Util {
 
   public static List<Order> buildOrdersForGracePeriod() {
     List<OrderLineItem> generalOrderItems = List.of(
-                                                     new OrderLineItem("Bananas", 2, new BigDecimal("2.00")),
-                                                     new OrderLineItem("Iphone Charger", 1, new BigDecimal("25.00"))
+                                                       new OrderLineItem("Bananas", 2, new BigDecimal("2.00")),
+                                                       new OrderLineItem("Iphone Charger", 1, new BigDecimal("25.00"))
                                                    );
     List<OrderLineItem> restaurantOrderItems = List.of(
                                                         new OrderLineItem("Pizza", 2, new BigDecimal("12.00")),
                                                         new OrderLineItem("Coffee", 1, new BigDecimal("3.00"))
                                                       );
-    Order order1 = new Order(123, "store_99", new BigDecimal("27.00"), OrderType.RESTAURANT, generalOrderItems, LocalDateTime.parse("2023-01-06T18:50:21"));
+    Order order1 = new Order(123, "store_99", new BigDecimal("27.00"), OrderType.RESTAURANT, generalOrderItems,    LocalDateTime.parse("2023-01-06T18:50:21"));
     Order order2 = new Order(543, "store_99", new BigDecimal("15.00"), OrderType.RESTAURANT, restaurantOrderItems, LocalDateTime.parse("2023-01-06T18:50:21"));
-    Order order3 = new Order(543, "store_99", new BigDecimal("15.00"),  OrderType.RESTAURANT, restaurantOrderItems, LocalDateTime.parse("2023-01-06T18:50:22"));
+    Order order3 = new Order(543, "store_99", new BigDecimal("15.00"), OrderType.RESTAURANT, restaurantOrderItems, LocalDateTime.parse("2023-01-06T18:50:22"));
     return List.of(order1, order2, order3);
   }
 
   public static List<Order> buildOrders() {
     List<OrderLineItem> generalOrderItems = List.of(
-        new OrderLineItem("Bananas", 2, new BigDecimal("2.00")),
-        new OrderLineItem("Iphone Charger", 1, new BigDecimal("25.00"))
-    );
+                                                       new OrderLineItem("Bananas", 2, new BigDecimal("2.00")),
+                                                       new OrderLineItem("Iphone Charger", 1, new BigDecimal("25.00"))
+                                                   );
 
     List<OrderLineItem> restaurantOrderItems = List.of(
-        new OrderLineItem("Pizza",  2, new BigDecimal("12.00")),
-        new OrderLineItem("Coffee", 1, new BigDecimal("3.00"))
-    );
+                                                          new OrderLineItem("Pizza",  2, new BigDecimal("12.00")),
+                                                          new OrderLineItem("Coffee", 1, new BigDecimal("3.00"))
+                                                      );
 
     //LocalDateTime.now(ZoneId.of("UTC"))
-    Order order1 = new Order(12345, "store_1234", new BigDecimal("27.00"), OrderType.GENERAL, generalOrderItems, LocalDateTime.now());
+    Order order1 = new Order(12345, "store_1234", new BigDecimal("27.00"), OrderType.GENERAL,    generalOrderItems,    LocalDateTime.now());
     Order order2 = new Order(54321, "store_1234", new BigDecimal("15.00"), OrderType.RESTAURANT, restaurantOrderItems, LocalDateTime.now());
-    Order order3 = new Order(12345, "store_4567", new BigDecimal("27.00"), OrderType.GENERAL, generalOrderItems, LocalDateTime.now());
+    Order order3 = new Order(12345, "store_4567", new BigDecimal("27.00"), OrderType.GENERAL,    generalOrderItems,    LocalDateTime.now());
     Order order4 = new Order(12345, "store_4567", new BigDecimal("27.00"), OrderType.RESTAURANT, restaurantOrderItems, LocalDateTime.now());
     return List.of(order1, order2, order3, order4);
   }
@@ -69,7 +69,7 @@ public class Util {
     Instant startTime = key.window().startTime();
     Instant endTime   = key.window().endTime();
     LocalDateTime startLDT = LocalDateTime.ofInstant(startTime, ZoneId.of(ZoneId.SHORT_IDS.get("CST")));
-    LocalDateTime endLDT   = LocalDateTime.ofInstant(endTime, ZoneId.of(ZoneId.SHORT_IDS.get("CST")));
+    LocalDateTime endLDT   = LocalDateTime.ofInstant(endTime,   ZoneId.of(ZoneId.SHORT_IDS.get("CST")));
     log.info("startLDT : {} , endLDT : {}, Count : {}", startLDT, endLDT, value);
   }
 }
