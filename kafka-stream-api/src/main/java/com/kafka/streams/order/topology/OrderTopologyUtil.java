@@ -21,31 +21,32 @@ public class OrderTopologyUtil {
   private static final ValueJoiner<Long, Store, TotalCountWithAddress> TOTAL_COUNT_WITH_ADDRESS_VALUE_JOINER;
 
   static {
-    TOTAL_REVENUE_INITIALIZER = TotalRevenue::new;
-    TOTAL_REVENUE_AGGREGATOR = (key, value, totalRevenue) -> totalRevenue.calculateTotalRevenue(key, value);
+    TOTAL_REVENUE_INITIALIZER               = TotalRevenue::new;
+    TOTAL_REVENUE_AGGREGATOR                = (key, value, totalRevenue) -> totalRevenue.calculateTotalRevenue(key, value);
     TOTAL_REVENUE_WITH_ADDRESS_VALUE_JOINER = TotalRevenueWithAddress::new;
-    TOTAL_COUNT_WITH_ADDRESS_VALUE_JOINER = TotalCountWithAddress::new;
+    TOTAL_COUNT_WITH_ADDRESS_VALUE_JOINER   = TotalCountWithAddress::new;
   }
 
   private OrderTopologyUtil() {
     // private constructor to prevent instantiation
   }
 
-  public static void aggregateOrderByCount(KStream<String, Order> orderStream, String stateStore) {
-    KTable<String, Long> orderKTable = orderStream.map((key, value) -> KeyValue.pair(value.locationId(), value))
-        .groupByKey(Grouped.with(Serdes.String(), SerdesFactory.getSerdes(Order.class)))
-        .count(Named.as(stateStore), Materialized.as(stateStore));
+  public static void aggregateOrderCount(KStream<String, Order> orderStream, String stateStore) {
+    KTable<String, Long> orderKTable = orderStream.selectKey((key, value) -> value.locationId())
+                                                  .groupByKey(Grouped.with(Serdes.String(), SerdesFactory.getSerdes(Order.class)))
+                                                  .count(Named.as(stateStore), Materialized.as(stateStore));
+    // Named.as(stateStore) This assigns a logical name to the aggregation operation, and Materialized.as(stateStore) is used to specify the state store name for the KTable.
     orderKTable.toStream().print(Printed.<String, Long>toSysOut().withLabel(stateStore));
   }
 
   public static void aggregateOrdersCountByTimeWindows(KStream<String, Order> orderStream, String stateStore) {
     Duration windowSize     = Duration.ofSeconds(15);
     TimeWindows timeWindows = TimeWindows.ofSizeWithNoGrace(windowSize);
-    KGroupedStream<String, Order> kGroupedStream = orderStream.map((key, value) -> KeyValue.pair(value.locationId(), value))
+    KGroupedStream<String, Order> kGroupedStream = orderStream.selectKey((key, value) -> value.locationId())
                                                               .groupByKey(Grouped.with(Serdes.String(), SerdesFactory.getSerdes(Order.class)));
     TimeWindowedKStream<String, Order> timeWindowedKStream = kGroupedStream.windowedBy(timeWindows);
-    KTable<Windowed<String>, Long> ordersCountPerStore = timeWindowedKStream.count(Named.as(stateStore), Materialized.as(stateStore))
-                                                                    .suppress(Suppressed.untilWindowCloses(Suppressed.BufferConfig.unbounded().shutDownWhenFull()));
+    KTable<Windowed<String>, Long>     ordersCountPerStore = timeWindowedKStream.count(Named.as(stateStore), Materialized.as(stateStore))
+                                                                                .suppress(Suppressed.untilWindowCloses(Suppressed.BufferConfig.unbounded().shutDownWhenFull()));
     ordersCountPerStore
         .toStream()
         .peek((key, value) -> {
@@ -58,8 +59,8 @@ public class OrderTopologyUtil {
   public static void aggregateOrderByRevenue(KStream<String, Order> orderStream, String stateStore, KTable<String, Store> storeKTable) {
     Materialized<String, TotalRevenue, KeyValueStore<Bytes, byte[]>> MATERIALIZED = Materialized.<String, TotalRevenue, KeyValueStore<Bytes, byte[]>>as(stateStore).withKeySerde(Serdes.String()).withValueSerde(SerdesFactory.getSerdes(TotalRevenue.class));
     KTable<String, TotalRevenue> orderKTable = orderStream.map((key, value) -> KeyValue.pair(value.locationId(), value))
-        .groupByKey(Grouped.with(Serdes.String(), SerdesFactory.getSerdes(Order.class)))
-        .aggregate(TOTAL_REVENUE_INITIALIZER, TOTAL_REVENUE_AGGREGATOR, MATERIALIZED);
+                                                          .groupByKey(Grouped.with(Serdes.String(), SerdesFactory.getSerdes(Order.class)))
+                                                          .aggregate(TOTAL_REVENUE_INITIALIZER, TOTAL_REVENUE_AGGREGATOR, MATERIALIZED);
     orderKTable.toStream().print(Printed.<String, TotalRevenue>toSysOut().withLabel(stateStore));
 
     // KTable to KTable Join
@@ -75,8 +76,8 @@ public class OrderTopologyUtil {
                                                               .groupByKey(Grouped.with(Serdes.String(), SerdesFactory.getSerdes(Order.class)));
     TimeWindowedKStream<String, Order> timeWindowedKStream = kGroupedStream.windowedBy(timeWindows);
     KTable<Windowed<String>, TotalRevenue> orderKTable = timeWindowedKStream
-        .aggregate(TOTAL_REVENUE_INITIALIZER, TOTAL_REVENUE_AGGREGATOR, MATERIALIZED)
-        .suppress(Suppressed.untilWindowCloses(Suppressed.BufferConfig.unbounded().shutDownWhenFull()));
+                                                            .aggregate(TOTAL_REVENUE_INITIALIZER, TOTAL_REVENUE_AGGREGATOR, MATERIALIZED)
+                                                            .suppress(Suppressed.untilWindowCloses(Suppressed.BufferConfig.unbounded().shutDownWhenFull()));
     orderKTable.toStream().print(Printed.<Windowed<String>, TotalRevenue>toSysOut().withLabel(stateStore));
     orderKTable
         .toStream()

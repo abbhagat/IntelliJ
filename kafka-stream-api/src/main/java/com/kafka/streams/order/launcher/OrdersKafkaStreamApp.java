@@ -29,7 +29,7 @@ public class OrdersKafkaStreamApp {
   public static void main(String[] args) {
     Topology topology = OrdersTopology.buildTopology();
     KafkaStreams kafkaStreams = new KafkaStreams(topology, config);
-    Runtime.getRuntime().addShutdownHook(new Thread(kafkaStreams::close));  //This closes the streams anytime the JVM shuts down normally or abruptly.
+    Runtime.getRuntime().addShutdownHook(new Thread(kafkaStreams::close));  // This closes the streams anytime the JVM shuts down normally or abruptly.
     try {
       kafkaStreams.start();
     } catch (Exception e) {

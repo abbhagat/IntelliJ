@@ -8,10 +8,10 @@ public record TotalRevenue(String locationId, Integer runningOrderCount, BigDeci
     this("", 0, BigDecimal.ZERO);
   }
 
-  public TotalRevenue calculateTotalRevenue(String key, Order order) {
+  public TotalRevenue calculateTotalRevenue(String locationId, Order order) {
     int newOrderCount = this.runningOrderCount + 1;
     BigDecimal newRevenue = this.runningRevenue.add(order.totalAmount());
-    return new TotalRevenue(key, newOrderCount, newRevenue);
+    return new TotalRevenue(locationId, newOrderCount, newRevenue);
   }
 
   @Override

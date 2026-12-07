@@ -8,9 +8,9 @@ import java.util.Map;
 class LFUCache<K, V> {
 
   private static class Node<K, V> {
-    K key;
-    V value;
-    int freq;
+    private final K key;
+    private V value;
+    private int freq;
 
     public Node(K key, V value) {
       this.key   = key;

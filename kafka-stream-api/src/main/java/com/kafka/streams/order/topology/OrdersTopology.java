@@ -9,6 +9,7 @@ import org.apache.kafka.streams.StreamsBuilder;
 import org.apache.kafka.streams.Topology;
 import org.apache.kafka.streams.kstream.*;
 import static com.kafka.streams.order.launcher.TopicUtil.ORDERS;
+import static com.kafka.streams.order.launcher.TopicUtil.STORES;
 import static com.kafka.streams.order.model.OrderType.GENERAL;
 import static com.kafka.streams.order.model.OrderType.RESTAURANT;
 import static com.kafka.streams.order.topology.OrderTopologyUtil.*;
@@ -16,21 +17,21 @@ import static com.kafka.streams.order.topology.OrderTopologyUtil.*;
 @Slf4j
 public class OrdersTopology {
 
-  private static final Predicate<String, Order> generalPredicate = (key, order) -> GENERAL.equals(order.orderType());
+  private static final Predicate<String, Order> generalPredicate    = (key, order) -> GENERAL.equals(order.orderType());
   private static final Predicate<String, Order> restaurantPredicate = (key, order) -> RESTAURANT.equals(order.orderType());
 
   public static Topology buildTopology() {
 
     StreamsBuilder streamsBuilder = new StreamsBuilder();
     // Create a KTable for the stores topic to maintain the latest state of each store, keyed by storeId, for joining with the orders stream
-    KTable<String, Store> storeKTable = streamsBuilder.table("stores", Consumed.with(Serdes.String(), SerdesFactory.getSerdes(Store.class)));
-    storeKTable.toStream().print(Printed.<String, Store>toSysOut().withLabel("Stores Table"));
+    KTable<String, Store> storeKTable = streamsBuilder.table(STORES, Consumed.with(Serdes.String(), SerdesFactory.getSerdes(Store.class)));
+    storeKTable.toStream().print(Printed.<String, Store>toSysOut().withLabel("Stores Topic KTable"));
 
     KStream<String, Order> ordersKStream = streamsBuilder.stream(ORDERS, Consumed.with(Serdes.String(), SerdesFactory.getSerdes(Order.class)));
     // Re-key the stream by locationId to facilitate aggregation and joining with other streams or tables based on locationId
     // ordersKStream = ordersKStream.selectKey((key, order) -> order.locationId());
     // Print the orders stream to the console for debugging and monitoring purposes
-    ordersKStream.print(Printed.<String, Order>toSysOut().withLabel("Orders Stream"));
+    ordersKStream.print(Printed.<String, Order>toSysOut().withLabel("Orders Table KTable"));
     // Split the orders stream into two branches based on the order type (general or restaurant) and process each branch separately
     ordersKStream
         .split(Named.as("order-stream"))
@@ -39,7 +40,7 @@ public class OrdersTopology {
           // Publish the general orders to a separate topic for further processing or analysis
           orderStream.to("general-orders", Produced.with(Serdes.String(), SerdesFactory.getSerdes(Order.class)));
           // Aggregate the general orders by locationId and count them, storing the result in a state store
-          aggregateOrderByCount(orderStream, "general-orders-count");
+          aggregateOrderCount(orderStream, "general-orders-count");
           // Aggregate the general orders by time window of 15 sec
           aggregateOrdersCountByTimeWindows(orderStream, "general-orders-count-window");
           // Aggregate the general orders by locationId and revenue, storing the result in a state store
@@ -52,7 +53,7 @@ public class OrdersTopology {
           // Publish the restaurant orders to a separate topic for further processing or analysis
           orderStream.to("restaurant-orders", Produced.with(Serdes.String(), SerdesFactory.getSerdes(Order.class)));
           // Aggregate the restaurant orders by locationId and count them, storing the result in a state store
-          aggregateOrderByCount(orderStream, "restaurant-orders-count");
+          aggregateOrderCount(orderStream, "restaurant-orders-count");
           // Aggregate the general orders by time window of 15 sec
           aggregateOrdersCountByTimeWindows(orderStream, "restaurant-orders-count-window");
           // Aggregate the restaurant orders by locationId and revenue, storing the result in a state store
