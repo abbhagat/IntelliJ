@@ -6,13 +6,13 @@ import org.apache.kafka.common.serialization.Serdes;
 import org.apache.kafka.streams.StreamsBuilder;
 import org.apache.kafka.streams.Topology;
 import org.apache.kafka.streams.kstream.*;
-
 import java.time.Duration;
 
 @Slf4j
 public class JoinsOperatorsTopology {
 
-  private static final ValueJoiner<String, String, Alphabet> valueJoiner;
+  private static final KeyValueMapper<String, String, String> keyValueMapper;
+  private static final ValueJoiner<String, String, Alphabet>  valueJoiner;
   private static final JoinWindows joinWindows;
   private static final StreamJoined<String, String, String> streamJoined;
   private static final StreamJoined<String, String, String> leftStreamJoined;
@@ -21,14 +21,15 @@ public class JoinsOperatorsTopology {
   public static String ALPHABETS_ABBREVIATIONS = "alphabets_abbreviations"; // A ->  Apple
 
   static {
-    valueJoiner = Alphabet::new;
-    joinWindows = JoinWindows.ofTimeDifferenceWithNoGrace(Duration.ofSeconds(5));
-    streamJoined = StreamJoined.with(Serdes.String(), Serdes.String(), Serdes.String())
-                               .withName("innerJoin-KStream-With-KStream")
-                               .withStoreName("innerJoin-KStream-With-KStream");
-    leftStreamJoined = StreamJoined.with(Serdes.String(), Serdes.String(), Serdes.String())
-                                   .withName("leftJoin-KStream-With-KStream")
-                                   .withStoreName("leftJoin-KStream-With-KStream");
+    valueJoiner    = Alphabet::new;
+    keyValueMapper = (leftKey, rightKey) -> leftKey;
+    joinWindows    = JoinWindows.ofTimeDifferenceWithNoGrace(Duration.ofSeconds(5));
+    streamJoined   = StreamJoined.with(Serdes.String(), Serdes.String(), Serdes.String())
+                                 .withName("innerJoin-KStream-With-KStream")
+                                 .withStoreName("innerJoin-KStream-With-KStream");
+    leftStreamJoined  = StreamJoined.with(Serdes.String(), Serdes.String(), Serdes.String())
+                                    .withName("leftJoin-KStream-With-KStream")
+                                    .withStoreName("leftJoin-KStream-With-KStream");
     outerStreamJoined = StreamJoined.with(Serdes.String(), Serdes.String(), Serdes.String())
                                     .withName("outerJoin-KStream-With-KStream")
                                     .withStoreName("outerJoin-KStream-With-KStream");
@@ -50,8 +51,6 @@ public class JoinsOperatorsTopology {
     KTable<String, String> kTable = streamsBuilder.table(ALPHABETS, Consumed.with(Serdes.String(), Serdes.String()), Materialized.as("alphabets-KTable"));
     kTable.toStream().print(Printed.<String, String>toSysOut().withLabel("alphabets-KTable"));
 
-    ValueJoiner<String, String, Alphabet> valueJoiner = Alphabet::new;
-
     KStream<String, Alphabet> joinedStream = kStream.join(kTable, valueJoiner);
     joinedStream.print(Printed.<String, Alphabet>toSysOut().withLabel("join-KStream-With-KTable"));
   }
@@ -61,9 +60,6 @@ public class JoinsOperatorsTopology {
     KStream<String, String> kStream = streamsBuilder.stream(ALPHABETS_ABBREVIATIONS, Consumed.with(Serdes.String(), Serdes.String()));
     kStream.print(Printed.<String, String>toSysOut().withLabel("alphabets_abbreviations-kStream"));
     GlobalKTable<String, String> globalKTable = streamsBuilder.globalTable(ALPHABETS, Consumed.with(Serdes.String(), Serdes.String()), Materialized.as("alphabets-global-KTable"));
-
-    ValueJoiner<String, String, Alphabet> valueJoiner = Alphabet::new;
-    KeyValueMapper<String, String, String> keyValueMapper = (leftKey, rightKey) -> leftKey;
 
     KStream<String, Alphabet> joinedStream = kStream.join(globalKTable, keyValueMapper, valueJoiner);
 
@@ -78,8 +74,6 @@ public class JoinsOperatorsTopology {
     KTable<String, String> alphaKTable = streamsBuilder.table(ALPHABETS, Consumed.with(Serdes.String(), Serdes.String()), Materialized.as("alphabets-KTable"));
     alphaKTable.toStream().print(Printed.<String, String>toSysOut().withLabel("alphabets-KTable"));
 
-    ValueJoiner<String, String, Alphabet> valueJoiner = Alphabet::new;
-
     KTable<String, Alphabet> joinedStream = alphaAbbrevKTable.join(alphaKTable, valueJoiner);
     joinedStream.toStream().print(Printed.<String, Alphabet>toSysOut().withLabel("join-KStream-With-KTable"));
   }
@@ -89,16 +83,16 @@ public class JoinsOperatorsTopology {
     KStream<String, String> alphaAbbrevKStream = streamsBuilder.stream(ALPHABETS_ABBREVIATIONS, Consumed.with(Serdes.String(), Serdes.String()));
     alphaAbbrevKStream.print(Printed.<String, String>toSysOut().withLabel("alphabets_abbreviations-kStream"));
 
-    KStream<String, String> alphaKStream = streamsBuilder.stream(ALPHABETS, Consumed.with(Serdes.String(), Serdes.String()));
-    alphaKStream.print(Printed.<String, String>toSysOut().withLabel("alphabets-KStream"));
+    KStream<String, String> alphabetKStream = streamsBuilder.stream(ALPHABETS, Consumed.with(Serdes.String(), Serdes.String()));
+    alphabetKStream.print(Printed.<String, String>toSysOut().withLabel("alphabets-KStream"));
 
-    KStream<String, Alphabet> joinedStream = alphaAbbrevKStream.join(alphaKStream, valueJoiner, joinWindows, streamJoined);
+    KStream<String, Alphabet> joinedStream = alphaAbbrevKStream.join(alphabetKStream, valueJoiner, joinWindows, streamJoined);
     joinedStream.print(Printed.<String, Alphabet>toSysOut().withLabel("join-KStream-With-KStream"));
 
-    KStream<String, Alphabet> leftJoinedStream = alphaAbbrevKStream.leftJoin(alphaKStream, valueJoiner, joinWindows, leftStreamJoined);
+    KStream<String, Alphabet> leftJoinedStream = alphaAbbrevKStream.leftJoin(alphabetKStream, valueJoiner, joinWindows, leftStreamJoined);
     leftJoinedStream.print(Printed.<String, Alphabet>toSysOut().withLabel("leftJoin-KStream-With-KStream"));
 
-    KStream<String, Alphabet> outerJoinedStream = alphaAbbrevKStream.outerJoin(alphaKStream, valueJoiner, joinWindows, outerStreamJoined);
+    KStream<String, Alphabet> outerJoinedStream = alphaAbbrevKStream.outerJoin(alphabetKStream, valueJoiner, joinWindows, outerStreamJoined);
     outerJoinedStream.print(Printed.<String, Alphabet>toSysOut().withLabel("outerJoin-KStream-With-KStream"));
   }
 }
