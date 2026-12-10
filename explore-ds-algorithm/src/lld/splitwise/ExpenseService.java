@@ -4,6 +4,15 @@ import java.util.HashMap;
 
 import static lld.splitwise.SplitStrategy.getStrategy;
 
+/**
+ *  Map<String, Double> userBalance = balanceSheet.getBalanceSheet().computeIfAbsent(user.id(), value -> new HashMap<>());
+ *  Double currentAmount = userBalance.get(paidBy.id());
+ *  if (currentAmount == null) {
+ *    userBalance.put(paidBy.id(), split.getAmount());
+ *  } else {
+ *    userBalance.put(paidBy.id(), currentAmount + split.getAmount());
+ *  }
+ */
 public class ExpenseService {
 
   private final BalanceSheet balanceSheet;
@@ -30,29 +39,22 @@ public class ExpenseService {
         continue;
       }
       balanceSheet.getBalanceSheet()
-          .computeIfAbsent(user.id(), value -> new HashMap<>())
-          .merge(paidBy.id(), split.getAmount(), Double::sum);
-//      Map<String, Double> userBalance = balanceSheet.getBalanceSheet().computeIfAbsent(user.id(), value -> new HashMap<>());
-//      Double currentAmount = userBalance.get(paidBy.id());
-//      if (currentAmount == null) {
-//        userBalance.put(paidBy.id(), split.getAmount());
-//      } else {
-//        userBalance.put(paidBy.id(), currentAmount + split.getAmount());
-//      }
+                  .computeIfAbsent(user.id(), value -> new HashMap<>())
+                  .merge(paidBy.id(), split.getAmount(), Double::sum);
       balanceSheet.getBalanceSheet()
-          .computeIfAbsent(paidBy.id(), value -> new HashMap<>())
-          .merge(user.id(), -split.getAmount(), Double::sum);
+                  .computeIfAbsent(paidBy.id(), value -> new HashMap<>())
+                  .merge(user.id(), -split.getAmount(), Double::sum);
     }
   }
 
   public void settleUp(User from, User to, double amount) {
 
     balanceSheet.getBalanceSheet()
-        .get(to.id())
-        .merge(from.id(), amount, Double::sum);
+                .get(to.id())
+                .merge(from.id(), amount, Double::sum);
 
     balanceSheet.getBalanceSheet()
-        .get(from.id())
-        .merge(to.id(), -amount, Double::sum);
+                .get(from.id())
+                .merge(to.id(), -amount, Double::sum);
   }
 }

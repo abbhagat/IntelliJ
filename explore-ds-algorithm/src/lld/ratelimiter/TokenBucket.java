@@ -12,10 +12,10 @@ public class TokenBucket {
   private long lastRefillTime;
 
   public TokenBucket(int capacity, int refillRate) {
-    this.capacity = capacity;
-    this.refillRate = refillRate;
+    this.capacity        = capacity;
+    this.refillRate      = refillRate;
     this.availableTokens = new AtomicInteger(capacity);  // initial full capacity token available
-    this.lastRefillTime = System.currentTimeMillis();
+    this.lastRefillTime  = System.currentTimeMillis();
   }
 
   public synchronized boolean consumeTokens() {

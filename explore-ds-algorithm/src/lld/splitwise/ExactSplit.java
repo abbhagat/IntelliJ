@@ -24,7 +24,7 @@ public class ExactSplit extends Split {
     Group group             = expense.getGroup();
     List<User> users        = group.getUsers();
     List<Split> exactSplits = new ArrayList<>();
-    double perUser   = expense.getAmount() / users.size();
+    double perUser          = expense.getAmount() / users.size();
     for (User user : users) {
       ExactSplit exactSplit = new ExactSplit();
       exactSplit.setUser(user);
