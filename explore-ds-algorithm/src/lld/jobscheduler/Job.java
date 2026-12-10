@@ -9,8 +9,8 @@ public class Job {
 
   private final String id;
   private final Runnable task;
-  private long executeAt;
   private final int maxRetry;
+  private long executeAt;
   private int retryCount;
   private JobStatus status;
 

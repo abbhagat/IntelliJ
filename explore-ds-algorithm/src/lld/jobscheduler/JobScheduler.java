@@ -95,7 +95,7 @@ public class JobScheduler {
           return;
         }
         job = queue.peek();
-        long delay = job.getExecuteAt()  - System.currentTimeMillis();
+        long delay = job.getExecuteAt() - System.currentTimeMillis();
         if (delay > 0) {
           try {
             lock.wait(delay);

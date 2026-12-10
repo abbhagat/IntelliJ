@@ -28,7 +28,7 @@ class Elevator {
   }
 
   public void addRequest(Request request) {
-    int floor = request.floor();
+    int floor       = request.floor();
     boolean success = floor > currentFloor ? upQueue.offer(floor) : downQueue.offer(floor);
     System.out.println("Request added for floor : " + floor + (success ? " success" : "fail"));
   }
