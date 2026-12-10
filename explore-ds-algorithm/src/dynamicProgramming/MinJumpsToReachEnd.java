@@ -48,6 +48,21 @@ public class MinJumpsToReachEnd {
     return steps;
   }
 
+  private static int minJumps(int[] a, int targetIdx) {
+    int j = 0, current = 0, steps = 0;
+    for (int i = 0; i < targetIdx; i++) {
+      if (j < i) {
+        j = current;
+        steps++;
+        if (j >= a.length) {
+          return steps;
+        }
+      }
+      current = max(current, i + a[i]);
+    }
+    return steps;
+  }
+
   private static boolean isReachable(int[] a) {
     int last = a.length - 1;
     for (int i = a.length - 1; i >= 0; i--) {
@@ -59,13 +74,12 @@ public class MinJumpsToReachEnd {
   }
 
   private static int minSteps(int[] a, int targetIdx) {
-    int j = 0, steps = 0, curr;
+    int steps = 0, curr;
     for (int i = 0; i < a.length; i++) {
       curr = i + a[i];
       if (curr <= targetIdx) {
-        j = curr;
         steps++;
-        if (j >= a.length) {
+        if (curr >= a.length) {
           return steps;
         }
       }
