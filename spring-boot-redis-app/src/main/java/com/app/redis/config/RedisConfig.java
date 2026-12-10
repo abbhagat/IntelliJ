@@ -10,7 +10,7 @@ import org.springframework.data.redis.serializer.StringRedisSerializer;
 import tools.jackson.databind.ObjectMapper;
 
 @Configuration
-public class BeanConfig {
+public class RedisConfig {
 
   @Bean
   public ObjectMapper objectMapper() {

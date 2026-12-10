@@ -14,11 +14,11 @@ public class RedisService {
     this.stringRedisTemplate = stringRedisTemplate;
   }
 
-  public void save(String key, String value) {
+  public void set(String key, String value) {
     stringRedisTemplate.opsForValue().set(key, value);
   }
 
-  public void saveWithExpiry(String key, String value, long seconds) {
+  public void set(String key, String value, long seconds) {
     stringRedisTemplate.opsForValue().set(key, value, Duration.ofSeconds(seconds));
   }
 

@@ -14,7 +14,29 @@ public final class CacheNames {
     return KEY_PREFIX + cacheName + ":";
   }
 
-  public static String getDepartmentKey(Long departmentId) {
-    return prefixFor(DEPARTMENTS) + departmentId;
+  public static String key(String cacheName, Object id) {
+    return prefixFor(cacheName) + id;
   }
+
+  // Pre-table warm up lock and completion marker, so table warm independently
+  public static String warmupLockKey(String cacheName) {
+    return KEY_PREFIX + "warmup:" + cacheName + ":lock";
+  }
+
+  public static String warmupDoneKey(String cacheName) {
+    return KEY_PREFIX + "warmup:" + cacheName + ":done";
+  }
+
+  public static String departmentKey(Long depId) {
+    return prefixFor(DEPARTMENTS) + depId;
+  }
+
+  public static String employeeKey(Long empId) {
+    return prefixFor(DEPARTMENTS) + empId;
+  }
+
+  public static String locationKey(Long locId) {
+    return prefixFor(DEPARTMENTS) + locId;
+  }
+
 }

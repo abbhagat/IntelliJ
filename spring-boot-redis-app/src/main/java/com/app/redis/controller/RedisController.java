@@ -15,7 +15,7 @@ public class RedisController {
 
   @PostMapping("/{key}")
   public String save(@PathVariable String key, @RequestBody String value) {
-    redisService.save(key, value);
+    redisService.set(key, value);
     return "Value saved successfully";
   }
 
