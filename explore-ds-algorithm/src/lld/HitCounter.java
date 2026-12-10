@@ -25,10 +25,10 @@ public class HitCounter {
   }
 
   public int getHits(int timestamp) {
-    int count = 0;
+    int count  = 0;
     for (int i = 0; i < time; i++) {
       if (timestamp - times[i] < time) {
-        count += hits[i];
+          count += hits[i];
       }
     }
     return count;

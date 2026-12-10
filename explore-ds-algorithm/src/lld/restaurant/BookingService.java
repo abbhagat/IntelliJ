@@ -10,17 +10,16 @@ import java.util.concurrent.locks.ReentrantLock;
 public class BookingService {
 
   private final Reservation reservation;
-
-  // One lock for each table
-  private final Map<String, Lock> locks = new ConcurrentHashMap<>();
+  private final Map<String, Lock> locks;  // One lock for each table
 
   public BookingService(Reservation reservation) {
     this.reservation = reservation;
+    this.locks       = new ConcurrentHashMap<>();
   }
 
   public Booking book(Table table, String customer, LocalDateTime startTime, LocalDateTime endTime) {
-    String key = String.join("", table.tableId(), startTime.toString(), endTime.toString());
-    Lock lock = locks.computeIfAbsent(key, value -> new ReentrantLock());
+    String key = String.join("_", table.tableId(), startTime.toString(), endTime.toString());
+    Lock lock  = locks.computeIfAbsent(key, value -> new ReentrantLock());
     lock.lock();  // The code below this will not execute for same Table booking because lock is acquired by another Thread
     try {
       for (Booking booking : reservation.getReservations()) {
