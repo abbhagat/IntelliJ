@@ -17,16 +17,17 @@ public class ConnectionPool implements IConnectionPool {
   private volatile boolean isPoolClosed;
 
   public ConnectionPool(int poolSize) {
-    this("oracle.jdbc.driver.OracleDriver", "jdbc:oracle:thin:@localhost:1521:XE", "system", "zed", poolSize);
+    this("oracle.jdbc.OracleDriver", "jdbc:oracle:thin:@localhost:1521:XE", "system", "zed", poolSize);
   }
 
   public ConnectionPool(String driverName, String url, String username, String password, int poolSize) {
-    this.driverName = driverName;
-    this.url = url;
-    this.username = username;
-    this.password = password;
-    this.poolSize = poolSize;
-    this.queue = new ArrayBlockingQueue<>(poolSize);
+    this.driverName   = driverName;
+    this.url          = url;
+    this.username     = username;
+    this.password     = password;
+    this.poolSize     = poolSize;
+    this.isPoolClosed = false;
+    this.queue        = new ArrayBlockingQueue<>(poolSize);
     initializeConnectionPool();
   }
 
@@ -43,7 +44,7 @@ public class ConnectionPool implements IConnectionPool {
       Class.forName(this.driverName);
       connection = DriverManager.getConnection(this.url, this.username, this.password);
     } catch (ClassNotFoundException | SQLException e) {
-      System.out.println("Exception occurred with " + e.getMessage());
+      System.out.println("Exception occurred with " + e);
     }
     return connection;
   }

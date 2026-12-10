@@ -22,7 +22,7 @@ class ThreadPool implements IThreadPool {
 
   @SuppressWarnings("ResultOfMethodCallIgnored")
   @Override
-  public void submitTask(Runnable task) {
+  public void addTask(Runnable task) {
     if (this.isStopped) {
       throw new IllegalStateException("ThreadPool is stopped");
     }

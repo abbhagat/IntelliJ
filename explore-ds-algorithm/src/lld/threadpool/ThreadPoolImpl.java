@@ -7,7 +7,7 @@ public class ThreadPoolImpl {
     for (int i = 1; i <= 10; i++) {
       final int task = i;
       Runnable runnable = () -> System.out.println(Thread.currentThread().getName() + " is executing task " + task);
-      threadPool.submitTask(runnable);
+      threadPool.addTask(runnable);
     }
     threadPool.awaitTaskCompletion();
     threadPool.stop();

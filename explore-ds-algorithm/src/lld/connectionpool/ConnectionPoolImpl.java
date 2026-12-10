@@ -9,7 +9,7 @@ public class ConnectionPoolImpl {
 
   @SuppressWarnings("ResultOfMethodCallIgnored")
   public static void main(String[] args) throws SQLException, InterruptedException {
-    ConnectionPool connectionPool = new ConnectionPool(5);
+    ConnectionPool connectionPool   = new ConnectionPool(5);
     ExecutorService executorService = Executors.newFixedThreadPool(10);
     for (int i = 1; i <= 10; i++) {
       Runnable task = new Worker(connectionPool, i);
