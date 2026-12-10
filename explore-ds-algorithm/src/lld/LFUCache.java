@@ -9,7 +9,7 @@ class LFUCache<K, V> {
 
   private static class Node<K, V> {
     private final K key;
-    private V value;
+    private       V value;
     private int freq;
 
     public Node(K key, V value) {
