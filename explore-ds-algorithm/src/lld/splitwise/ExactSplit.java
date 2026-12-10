@@ -21,10 +21,11 @@ public class ExactSplit extends Split {
 
   @Override
   public void splitExpense(Expense expense) {
-    List<User> members = expense.getGroup().getUsers();
+    Group group             = expense.getGroup();
+    List<User> users        = group.getUsers();
     List<Split> exactSplits = new ArrayList<>();
-    double perUser   = expense.getAmount() / members.size();
-    for (User user : members) {
+    double perUser   = expense.getAmount() / users.size();
+    for (User user : users) {
       ExactSplit exactSplit = new ExactSplit();
       exactSplit.setUser(user);
       exactSplit.setAmount(perUser);

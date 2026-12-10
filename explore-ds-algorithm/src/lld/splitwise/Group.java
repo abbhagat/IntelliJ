@@ -15,7 +15,7 @@ public class Group {
   public Group(String id, String name) {
     this.id       = id;
     this.name     = name;
-    this.users = new ArrayList<>();
+    this.users    = new ArrayList<>();
     this.expenses = new ArrayList<>();
   }
 

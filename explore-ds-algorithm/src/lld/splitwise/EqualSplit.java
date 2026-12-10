@@ -18,9 +18,9 @@ public class EqualSplit extends Split {
 
   @Override
   public void splitExpense(Expense expense) {
-    Group group      = expense.getGroup();
-    List<User> users = group.getUsers();
-    double perUser   = expense.getAmount() / users.size();
+    Group group        = expense.getGroup();
+    List<User> users   = group.getUsers();
+    double perUser     = expense.getAmount() / users.size();
     List<Split> splits = new ArrayList<>();
     for (User user : users) {
       Split split = new EqualSplit();
