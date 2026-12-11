@@ -1,7 +1,7 @@
 package com.app.redis.cache;
 
 import com.app.redis.config.CacheNames;
-import com.app.redis.dto.DepartmentResponse;
+import com.app.redis.dto.DeptRes;
 import jakarta.annotation.Nullable;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.Cache;
@@ -30,11 +30,11 @@ public class DepartmentCache {
       return null;
     }
     log.debug("Cache hit for departmentId: {}", deptId);
-    return new Entry((DepartmentResponse) valueWrapper.get());
+    return new Entry((DeptRes) valueWrapper.get());
   }
 
   // Read-through cache (SET NX) : if the value is not present, it will be computed and stored in the cache, never overwrites an entry that is already present.
-  public void fillIfAbsent(Long deptId, @Nullable DepartmentResponse department) {
+  public void fillIfAbsent(Long deptId, @Nullable DeptRes department) {
     try {
       cache.putIfAbsent(deptId, department);
     } catch (RuntimeException e) {
@@ -42,7 +42,7 @@ public class DepartmentCache {
     }
   }
 
-  public void publishAfterCommit(Long deptId, DepartmentResponse department) {
+  public void publishAfterCommit(Long deptId, DeptRes department) {
     if (!TransactionSynchronizationManager.isSynchronizationActive()) {
       write(deptId, department);
       return;
@@ -60,7 +60,7 @@ public class DepartmentCache {
      The caller must hold the row lock (SELECT ... FOR UPDATE) on the department row in the database before calling this method.
      This ensures that any subsequent reads will fetch the latest data from the database.
   */
-  public void publishWhileLocked(Long deptId, DepartmentResponse department) {
+  public void publishWhileLocked(Long deptId, DeptRes department) {
     write(deptId, department);
     if (TransactionSynchronizationManager.isSynchronizationActive()) {
       TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
@@ -74,7 +74,7 @@ public class DepartmentCache {
     }
   }
 
-  private void write(Long deptId, @Nullable DepartmentResponse department) {
+  private void write(Long deptId, @Nullable DeptRes department) {
     try {
       cache.put(deptId, department);
       log.debug("Cache updated for departmentId: {}", deptId);
@@ -102,7 +102,7 @@ public class DepartmentCache {
   }
 
   // A cache hit. {@code department == null} means "known to not exist"
-  public record Entry(@Nullable DepartmentResponse department) {
+  public record Entry(@Nullable DeptRes department) {
   }
 
 }

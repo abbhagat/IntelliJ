@@ -1,7 +1,7 @@
 package com.app.redis.service;
 
 import com.app.redis.model.Department;
-import com.app.redis.repository.DepartmentRepository;
+import com.app.redis.repository.DeptRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.CacheEvict;
@@ -20,24 +20,24 @@ import java.util.List;
 @Slf4j
 @Service
 @RequiredArgsConstructor
-public class DepartmentService {
+public class DeptService {
 
-  private final DepartmentRepository departmentRepository;
+  private final DeptRepository deptRepository;
 
   @Transactional
   @CachePut(cacheNames = "DEPT_CACHE", key = "#result.deptId", unless = "#result == null")
   public Department create(Department department) {
     log.info("Creating department: {}", department.getDeptName());
-    return departmentRepository.save(department);
+    return deptRepository.save(department);
   }
 
   public List<Department> getAllDepartments() {
-    return departmentRepository.findAll();
+    return deptRepository.findAll();
   }
 
   @Cacheable(cacheNames = "DEPT_CACHE", key = "#result.deptId", unless = "#result == null")
   public Department getDepartmentById(long deptId) {
-    return departmentRepository.findById(deptId).orElseThrow(() -> new RuntimeException("Department not found with ID: " + deptId));
+    return deptRepository.findById(deptId).orElseThrow(() -> new RuntimeException("Department not found with ID: " + deptId));
   }
 
   @Transactional
@@ -46,13 +46,13 @@ public class DepartmentService {
     Department dept = getDepartmentById(deptId);
     dept.setDeptName(department.getDeptName());
     dept.setDeptLoc(department.getDeptLoc());
-    return departmentRepository.save(dept);
+    return deptRepository.save(dept);
   }
 
   @Transactional
   @CacheEvict(cacheNames = "DEPT_CACHE", key = "#result.deptId", condition = "#result != null")
   public void delete(long deptId) {
-    departmentRepository.deleteById(deptId);
+    deptRepository.deleteById(deptId);
     log.info("Deleted department with ID: {}", deptId);
   }
 
