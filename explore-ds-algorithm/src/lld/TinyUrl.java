@@ -14,11 +14,11 @@ public class TinyUrl {
   private final AtomicInteger counter;
 
   public TinyUrl() {
-    counter       = new AtomicInteger(1);
-    urlToIndexMap = new ConcurrentHashMap<>();
-    indexToUrlMap = new ConcurrentHashMap<>();
-    BASE_62       = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    BASE_URL      = "http://www.tinyurl.com/";
+    this.counter       = new AtomicInteger(1);
+    this.urlToIndexMap = new ConcurrentHashMap<>();
+    this.indexToUrlMap = new ConcurrentHashMap<>();
+    this.BASE_62       = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    this.BASE_URL      = "http://www.tinyurl.com/";
   }
 
   private String encode(String longURL) {

@@ -1,5 +1,5 @@
 package lld.parkinglot;
 
 public interface FeeStrategy {
-  long calculate(long parkDuration);
+  double calculate(long parkDuration);
 }

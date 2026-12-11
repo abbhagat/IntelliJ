@@ -15,8 +15,8 @@ public class ParkingFloor {
   private Map<SpotType, List<ParkingSpot>> parkingSpotMap;
 
   public ParkingSpot getFreeParkingSpot(SpotType spotType) {
-    List<ParkingSpot> parkingSpotList = parkingSpotMap.get(spotType);
-    for (ParkingSpot parkingSpot : parkingSpotList) {
+    List<ParkingSpot> parkingSpots = parkingSpotMap.get(spotType);
+    for (ParkingSpot parkingSpot : parkingSpots) {
       if (parkingSpot.isFree()) {
         return parkingSpot;
       }

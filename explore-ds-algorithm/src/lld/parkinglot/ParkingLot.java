@@ -24,7 +24,7 @@ public class ParkingLot {
   public ParkingTicket park(Vehicle vehicle) {
     for (ParkingFloor parkingFloor : parkingFloors) {
       String vehicleType = vehicle.getVehicleType().name();
-      SpotType spotType = SpotType.valueOf(vehicleType);
+      SpotType spotType  = SpotType.valueOf(vehicleType);
       ParkingSpot parkingSpot = parkingFloor.getFreeParkingSpot(spotType);
       if (parkingSpot != null) {
         parkingSpot.park(vehicle);
