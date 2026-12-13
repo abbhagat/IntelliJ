@@ -1,12 +1,11 @@
 package lld.vendingmachine;
 
+import lombok.AllArgsConstructor;
+
+@AllArgsConstructor
 public class IdleState implements State {
 
   private final VendingMachine vendingMachine;
-
-  public IdleState(VendingMachine vendingMachine) {
-    this.vendingMachine = vendingMachine;
-  }
 
   @Override
   public void selectProduct(Product product) {

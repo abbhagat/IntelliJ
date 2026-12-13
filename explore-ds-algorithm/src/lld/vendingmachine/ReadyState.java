@@ -1,12 +1,11 @@
 package lld.vendingmachine;
 
+import lombok.AllArgsConstructor;
+
+@AllArgsConstructor
 public class ReadyState implements State {
 
   private final VendingMachine vendingMachine;
-
-  public ReadyState(VendingMachine vendingMachine) {
-    this.vendingMachine = vendingMachine;
-  }
 
   @Override
   public void insertCoin(Coin coin) {

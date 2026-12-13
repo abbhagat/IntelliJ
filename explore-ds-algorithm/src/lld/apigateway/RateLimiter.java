@@ -1,13 +1,8 @@
 package lld.apigateway;
 
-import lombok.AllArgsConstructor;
-
 import java.util.Map;
 
-@AllArgsConstructor
-public class RateLimiter {
-
-  private final Map<String, Integer> rateLimiter;
+public record RateLimiter(Map<String, Integer> rateLimiter) {
 
   public boolean allowRequest(Request request) {
     String clientId = request.headers().get("client-id");

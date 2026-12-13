@@ -13,16 +13,16 @@ public class ApiGatewayImpl {
 
   public static void main(String[] args) {
     AuthenticationManager authManager = new AuthenticationManager();
-    RateLimiter rateLimiter = new RateLimiter(new HashMap<>());
-    Router router = new Router(new HashMap<>());
-    LoadBalancer loadBalancer = new LoadBalancer();
+    RateLimiter rateLimiter           = new RateLimiter(new HashMap<>());
+    Router router                     = new Router(new HashMap<>());
+    LoadBalancer loadBalancer         = new LoadBalancer();
 
-    Service userService1 = new UserService();
-    Service userService2 = new UserService();
+    Service userService1  = new UserService();
+    Service userService2  = new UserService();
     Service orderService1 = new OrderService();
     Service orderService2 = new OrderService();
 
-    loadBalancer.setUserServiceList(List.of(userService1, userService2));
+    loadBalancer.setUserServiceList(List.of(userService1,   userService2));
     loadBalancer.setOrderServiceList(List.of(orderService1, orderService2));
 
     router.registerRoute("/user", "userService");
