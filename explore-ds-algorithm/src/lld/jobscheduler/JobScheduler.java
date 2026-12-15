@@ -25,6 +25,45 @@ public class JobScheduler {
     thread.start();
   }
 
+  // Scheduler thread
+  private void processJobs() {
+    while (true) {
+      Job job;
+      synchronized (lock) {
+        while (!shutdown && queue.isEmpty()) {
+          try {
+            lock.wait();
+          } catch (InterruptedException e) {
+            System.out.println(e.getMessage());
+            return;
+          }
+        }
+        if (shutdown && queue.isEmpty()) {
+          executorService.shutdown();
+          return;
+        }
+        job = queue.peek();
+        assert job != null;
+        long delay = job.getExecuteAt() - System.currentTimeMillis();
+        if (delay > 0) {
+          try {
+            lock.wait(delay);
+          } catch (InterruptedException e) {
+            System.out.println(e.getMessage());
+            return;
+          }
+          continue;
+        }
+        queue.poll();
+        if (job.getStatus() == JobStatus.CANCELLED) {
+          continue;
+        }
+        job.setStatus(JobStatus.RUNNING);
+      }
+      execute(job);
+    }
+  }
+
   // Schedule
   public void schedule(Job job) {
     synchronized (lock) {
@@ -74,44 +113,6 @@ public class JobScheduler {
     synchronized (lock) {
       Job job = runningJobs.get(jobId);
       return job == null ? null : job.getStatus();
-    }
-  }
-
-  // Scheduler thread
-  private void processJobs() {
-    while (true) {
-      Job job;
-      synchronized (lock) {
-        while (!shutdown && queue.isEmpty()) {
-          try {
-            lock.wait();
-          } catch (InterruptedException e) {
-            System.out.println(e.getMessage());
-            return;
-          }
-        }
-        if (shutdown && queue.isEmpty()) {
-          executorService.shutdown();
-          return;
-        }
-        job = queue.peek();
-        long delay = job.getExecuteAt() - System.currentTimeMillis();
-        if (delay > 0) {
-          try {
-            lock.wait(delay);
-          } catch (InterruptedException e) {
-            System.out.println(e.getMessage());
-            return;
-          }
-          continue;
-        }
-        queue.poll();
-        if (job.getStatus() == JobStatus.CANCELLED) {
-          continue;
-        }
-        job.setStatus(JobStatus.RUNNING);
-      }
-      execute(job);
     }
   }
 

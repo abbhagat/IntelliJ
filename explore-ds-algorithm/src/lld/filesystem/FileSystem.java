@@ -37,11 +37,11 @@ public class FileSystem {
   }
 
   public void createFile(String path) {
-    String[] parts = Arrays.stream(path.split("/"))
-                           .filter(s -> !s.isEmpty())
-                           .toArray(String[]::new);
-    Directory parentDir = getParentDir(parts);
-    String fileName = parts[parts.length - 1];
+    String[] dirNames = Arrays.stream(path.split("/"))
+                              .filter(s -> !s.isEmpty())
+                              .toArray(String[]::new);
+    Directory parentDir = getParentDir(dirNames);
+    String fileName     = dirNames[dirNames.length - 1];
     FileSystemNode node = parentDir.getNode(fileName);
     if (node == null) {
       File file = new File(fileName, parentDir);
@@ -76,10 +76,10 @@ public class FileSystem {
     return currDir;
   }
 
-  private Directory getParentDir(String[] parts) {
+  private Directory getParentDir(String[] dirNames) {
     Directory currDir = root;
-    for (int i = 0; i < parts.length - 1; i++) {
-      String dirName = parts[i];
+    for (int i = 0; i < dirNames.length - 1; i++) {
+      String dirName = dirNames[i];
       FileSystemNode node = currDir.getNode(dirName);
       currDir = node instanceof Directory ? (Directory) node : currDir;
     }

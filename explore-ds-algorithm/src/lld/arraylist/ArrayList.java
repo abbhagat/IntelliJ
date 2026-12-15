@@ -28,13 +28,14 @@ class ArrayList<E> {
   }
 
   public E get(int index) {
-    validateIndex(index);
+    if (index < 0 || index >= size) {
+      throw new ArrayIndexOutOfBoundsException("Invalid index :" + index);
+    }
     return list[index];
   }
 
   public E remove(int index) {
-    validateIndex(index);
-    E oldValue = list[index];
+    E oldValue = get(index);
     int indexMoved = size - index - 1;
     if (indexMoved > 0) {
       System.arraycopy(list, index + 1, list, index, indexMoved);
@@ -51,12 +52,6 @@ class ArrayList<E> {
       int newCapacity = oldCapacity * 3 / 2 + 1;
       list = (E[]) new Object[newCapacity];
       System.arraycopy(oldData, 0, list, 0, size);
-    }
-  }
-
-  private void validateIndex(int index) {
-    if (index < 0 || index >= size) {
-      throw new ArrayIndexOutOfBoundsException("Invalid index :" + index);
     }
   }
 
