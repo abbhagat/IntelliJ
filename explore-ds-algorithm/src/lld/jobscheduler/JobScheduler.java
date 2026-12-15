@@ -87,8 +87,8 @@ public class JobScheduler {
         return false;
       }
       queue.remove(job);
-      lock.notifyAll();
       job.setStatus(JobStatus.CANCELLED);
+      lock.notifyAll();
       return true;
     }
   }

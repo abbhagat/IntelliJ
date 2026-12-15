@@ -14,7 +14,7 @@ public class Wallet {
   private double balance;
 
   public Wallet(String id) {
-    this.id = id;
+    this.id           = id;
     this.transactions = new CopyOnWriteArrayList<>();
     this.auditHistory = new CopyOnWriteArrayList<>();
   }

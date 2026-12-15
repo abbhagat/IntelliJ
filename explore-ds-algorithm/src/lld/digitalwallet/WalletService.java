@@ -30,7 +30,7 @@ public class WalletService {
         status = TransactionStatus.FAILED;
         auditRecord = new AuditRecord(transaction.getTransId(), "Deposit failed");
       }
-      transaction.setStatus(status);
+      transaction.setTransactionStatus(status);
       wallet.addTransaction(transaction);
       wallet.addAudit(auditRecord);
       processedTransactions.put(idempotencyKey, transaction);
@@ -61,7 +61,7 @@ public class WalletService {
         status = TransactionStatus.FAILED;
         auditRecord = new AuditRecord(transaction.getTransId(), "Withdrawal failed");
       }
-      transaction.setStatus(status);
+      transaction.setTransactionStatus(status);
       wallet.addAudit(auditRecord);
       wallet.addTransaction(transaction);
       processedTransactions.put(idempotencyKey, transaction);
@@ -94,7 +94,7 @@ public class WalletService {
         try {
           from.withdrawAmount(amount);
           to.depositAmount(amount);
-          transaction.setStatus(TransactionStatus.SUCCESS);
+          transaction.setTransactionStatus(TransactionStatus.SUCCESS);
           from.addTransaction(transaction);
           to.addTransaction(transaction);
           from.addAudit(new AuditRecord(transaction.getTransId(), "Transferred " + amount + " to " + to.getId()));

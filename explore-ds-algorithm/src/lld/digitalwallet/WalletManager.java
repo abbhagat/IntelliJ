@@ -12,7 +12,7 @@ public class WalletManager {
   }
 
   public Wallet createWallet(String id) {
-    return walletMap.computeIfAbsent(id, value -> new Wallet(id));
+    return walletMap.computeIfAbsent(id, wallet -> new Wallet(id));
   }
 
   public Wallet getWallet(String id) {

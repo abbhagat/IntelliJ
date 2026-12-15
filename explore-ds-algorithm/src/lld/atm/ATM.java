@@ -15,7 +15,7 @@ public class ATM {
     if (state != ATMState.IDLE) {
       throw new IllegalStateException("ATM is busy");
     }
-    this.card = card;
+    this.card  = card;
     this.state = ATMState.CARD_INSERTED;
     System.out.println("Card Inserted");
   }
@@ -63,9 +63,9 @@ public class ATM {
     if (state == ATMState.IDLE) {
       return;
     }
-    card = null;
+    card    = null;
     account = null;
-    state = ATMState.IDLE;
+    state   = ATMState.IDLE;
     System.out.println("Card ejected");
   }
 
