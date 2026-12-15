@@ -20,7 +20,7 @@ public class Wallet {
   }
 
   public synchronized double getBalance() { // read-modify-write operations.the lock is on the current object (this)
-    return balance;
+    return this.balance;
   }
 
   public void addTransaction(Transaction transaction) {
@@ -33,13 +33,13 @@ public class Wallet {
 
   // Called while WalletService owns the lock.
   public void depositAmount(double amount) {
-    balance += amount;
+    this.balance += amount;
   }
 
   public void withdrawAmount(double amount) {
-    if (balance < amount) {
+    if (this.balance < amount) {
       throw new IllegalStateException("Insufficient balance");
     }
-    balance -= amount;
+    this.balance -= amount;
   }
 }

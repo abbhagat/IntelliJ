@@ -1,11 +1,12 @@
 package lld.digitalwallet;
 
+import lombok.RequiredArgsConstructor;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
+@RequiredArgsConstructor
 public class WalletService {
 
-  private final Map<String, Transaction> processedTransactions = new ConcurrentHashMap<>();
+  private final Map<String, Transaction> processedTransactions;
 
   @SuppressWarnings("SynchronizationOnLocalVariableOrMethodParameter")
   public Transaction deposit(Wallet wallet, double amount, String idempotencyKey) {
@@ -24,10 +25,10 @@ public class WalletService {
       Transaction transaction = new Transaction(idempotencyKey, TransactionType.DEPOSIT, amount);
       try {
         wallet.depositAmount(amount);
-        status = TransactionStatus.SUCCESS;
+        status      = TransactionStatus.SUCCESS;
         auditRecord = new AuditRecord(transaction.getTransId(), "Deposited " + amount);
       } catch (Exception e) {
-        status = TransactionStatus.FAILED;
+        status      = TransactionStatus.FAILED;
         auditRecord = new AuditRecord(transaction.getTransId(), "Deposit failed");
       }
       transaction.setTransactionStatus(status);
@@ -55,10 +56,10 @@ public class WalletService {
       Transaction transaction = new Transaction(idempotencyKey, TransactionType.WITHDRAW, amount);
       try {
         wallet.withdrawAmount(amount);
-        status = TransactionStatus.SUCCESS;
+        status      = TransactionStatus.SUCCESS;
         auditRecord = new AuditRecord(transaction.getTransId(), "Withdrawn " + amount);
       } catch (Exception e) {
-        status = TransactionStatus.FAILED;
+        status      = TransactionStatus.FAILED;
         auditRecord = new AuditRecord(transaction.getTransId(), "Withdrawal failed");
       }
       transaction.setTransactionStatus(status);
@@ -81,7 +82,7 @@ public class WalletService {
     }
     Wallet first = from, second = to;
     if (from.getId().compareTo(to.getId()) > 0) {   // Lock wallets in deterministic order to prevent deadlock.
-      first = to;
+      first  = to;
       second = from;
     }
     synchronized (first) {

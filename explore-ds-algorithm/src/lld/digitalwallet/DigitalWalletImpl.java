@@ -1,11 +1,13 @@
 package lld.digitalwallet;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 public class DigitalWalletImpl {
 
   public static void main(String[] args) {
 
-    WalletManager manager = new WalletManager();
-    WalletService service = new WalletService();
+    WalletManager manager = new WalletManager(new ConcurrentHashMap<>());
+    WalletService service = new WalletService(new ConcurrentHashMap<>());
     // Create wallets
     Wallet w1 = manager.createWallet("W1");
     Wallet w2 = manager.createWallet("W2");

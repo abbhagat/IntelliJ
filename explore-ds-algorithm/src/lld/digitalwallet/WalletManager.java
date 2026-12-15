@@ -1,15 +1,12 @@
 package lld.digitalwallet;
 
+import lombok.RequiredArgsConstructor;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
+@RequiredArgsConstructor
 public class WalletManager {
 
   private final Map<String, Wallet> walletMap;
-
-  public WalletManager() {
-    this.walletMap = new ConcurrentHashMap<>();
-  }
 
   public Wallet createWallet(String id) {
     return walletMap.computeIfAbsent(id, wallet -> new Wallet(id));
