@@ -10,4 +10,4 @@ import jakarta.validation.constraints.Size;
  * Entity carry Hibernate baggage. It can be a proxy object, it can hold a link to the persistence context. Problem is during serialization.
  * Proxy classes can have hidden fields that can leak into the JSON.
  */
-public record DeptReq(@NotBlank @Size(max = 100) String deptName, @NotBlank @Size(max = 100) String deptLoc) {}
+public record DepartmentRequest(@NotBlank @Size(max = 100) String deptName, @NotBlank @Size(max = 100) String deptLoc) {}

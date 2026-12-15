@@ -59,7 +59,7 @@ class Elevator {
     }
   }
 
-  public void moveToDestFloor(int destFloor) throws InterruptedException {
+  private void moveToDestFloor(int destFloor) throws InterruptedException {
     System.out.println("Elevator " + this.id + " moving from " + this.currentFloor + " to " + destFloor);
     // Thread.sleep is used to simulate the time taken by the elevator to move between floors.
     Thread.sleep(Math.abs(destFloor - this.currentFloor) * 100L);

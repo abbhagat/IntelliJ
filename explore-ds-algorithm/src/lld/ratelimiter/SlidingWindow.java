@@ -9,18 +9,18 @@ class SlidingWindow implements IRateLimiter {
 
   private final int  maxRequest;
   private final long timeWindow;
-  private final Map<String, Deque<Long>> requestTimestamps;
+  private final Map<String, Deque<Long>> requestTimestamp;
 
   public SlidingWindow(int maxRequest, long timeWindow) {
-    this.maxRequest        = maxRequest;
-    this.timeWindow        = timeWindow;
-    this.requestTimestamps = new ConcurrentHashMap<>();
+    this.maxRequest       = maxRequest;
+    this.timeWindow       = timeWindow;
+    this.requestTimestamp = new ConcurrentHashMap<>();
   }
 
   @Override
   public synchronized boolean allowRequest(String userId) {
     long now = System.currentTimeMillis();
-    Deque<Long> deque = requestTimestamps.computeIfAbsent(userId, key -> new ArrayDeque<>());
+    Deque<Long> deque = requestTimestamp.computeIfAbsent(userId, key -> new ArrayDeque<>());
     while (!deque.isEmpty() && deque.peekFirst() <= now - timeWindow) {  // Remove requests outside the sliding window
       deque.pollFirst();
     }

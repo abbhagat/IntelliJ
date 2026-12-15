@@ -36,8 +36,8 @@ public class GasStation {
       remainingGas += gas[i] - cost[i];
       if (remainingGas < 0) {
         totalGasDeficit += remainingGas;  // accumulate the gas deficit from all failed starting attempts.
-        remainingGas = 0;
-        start = i + 1;
+        remainingGas     = 0;
+        start            = i + 1;
       }
     }
     return totalGasDeficit + remainingGas < 0 ? -1 : start;

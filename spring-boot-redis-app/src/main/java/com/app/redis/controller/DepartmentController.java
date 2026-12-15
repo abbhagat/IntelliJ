@@ -1,45 +1,23 @@
 package com.app.redis.controller;
 
-import com.app.redis.model.Department;
-import com.app.redis.service.DeptService;
-import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
+import com.app.redis.dto.DepartmentRequest;
+import com.app.redis.dto.DepartmentResponse;
+import com.app.redis.service.DepartmentService;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/departments")
-@RequiredArgsConstructor
-public class DepartmentController {
+@RequestMapping("/api/v1/departments")
+@ConditionalOnExpression("'${app.workload:all' != 'warmer'")
+public class DepartmentController extends AbstractCrudController<Long, DepartmentRequest, DepartmentResponse> {
 
-  private final DeptService deptService;
-
-  @PostMapping
-  public ResponseEntity<Department> create(@RequestBody Department department) {
-    Department dept = deptService.create(department);
-    return ResponseEntity.status(HttpStatus.CREATED).body(dept);
+  public DepartmentController(DepartmentService service) {
+    super(service);
   }
 
-  @GetMapping
-  public ResponseEntity<List<Department>> getAllDepartments() {
-    return ResponseEntity.ok(deptService.getAllDepartments());
-  }
-
-  @GetMapping("/{id}")
-  public ResponseEntity<Department> getDepartmentById(@PathVariable int id) {
-    return ResponseEntity.ok(deptService.getDepartmentById(id));
-  }
-
-  @PutMapping("/{id}")
-  public ResponseEntity<Department> update(@PathVariable int id, @RequestBody Department department) {
-    return ResponseEntity.ok(deptService.update(id, department));
-  }
-
-  @DeleteMapping("/{id}")
-  public ResponseEntity<Void> delete(@PathVariable int id) {
-    deptService.delete(id);
-    return ResponseEntity.noContent().build();
+  @Override
+  protected Long idOf(DepartmentResponse response) {
+    return null;
   }
 }

@@ -1,16 +1,13 @@
 package lld.connectionpool;
 
+import lombok.AllArgsConstructor;
 import java.sql.Connection;
 
+@AllArgsConstructor
 public class Worker implements Runnable {
 
   private final ConnectionPool connectionPool;
   private final int threadId;
-
-  public Worker(ConnectionPool connectionPool, int threadId) {
-    this.connectionPool = connectionPool;
-    this.threadId = threadId;
-  }
 
   @SuppressWarnings("BusyWait")
   @Override

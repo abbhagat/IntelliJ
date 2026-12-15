@@ -31,17 +31,17 @@ class LFUCache<K, V> {
   }
 
   public V get(K key) {
-    Node<K, V> node = map.get(key);
-    if (node == null) {
-      return null;
+    V value = null;
+    if (map.containsKey(key)) {
+      Node<K, V> node = map.get(key);
+      updateFrequency(node);
+      value = node.value;
     }
-    updateFrequency(node);
-    return node.value;
+    return value;
   }
 
   public void put(K key, V value) {
-    // Update existing key
-    if (map.containsKey(key)) {
+    if (map.containsKey(key)) {        // Update existing key
       Node<K, V> node = map.get(key);
       node.value = value;
       updateFrequency(node);
