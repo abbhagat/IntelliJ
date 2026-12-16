@@ -20,7 +20,7 @@ class SlidingWindow implements IRateLimiter {
   @Override
   public synchronized boolean allowRequest(String userId) {
     long now = System.currentTimeMillis();
-    Deque<Long> deque = requestTimestamp.computeIfAbsent(userId, key -> new ArrayDeque<>());
+    Deque<Long> deque = requestTimestamp.computeIfAbsent(userId, queue -> new ArrayDeque<>());
     while (!deque.isEmpty() && deque.peekFirst() <= now - timeWindow) {  // Remove requests outside the sliding window
       deque.pollFirst();
     }

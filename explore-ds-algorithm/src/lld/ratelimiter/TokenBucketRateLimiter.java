@@ -18,7 +18,7 @@ public class TokenBucketRateLimiter implements IRateLimiter {
   @Override
   public boolean allowRequest(String userId) {
     return tokenBucketMap
-             .computeIfAbsent(userId, value -> new TokenBucket(capacity, refillRate))
+             .computeIfAbsent(userId, tokenBucket -> new TokenBucket(capacity, refillRate))
              .consumeTokens();
   }
 }
