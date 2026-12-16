@@ -15,7 +15,12 @@ import java.util.Objects;
  * Failures are logged and the caller falls through the database. A shared {@link RedisCircuitBreaker}
  * short circuits Redis called while Redis is down, and every call is counted in {@link CacheMetrics}
  *
+ * Consistency rules (Why this is not plain {@code @Cacheable}/{@code @CacePut})
+ * Writers (updates/delete) publish to Redis while holding DB row level lock,
+ * so cache writes for one row happen in commit order even across pods. If the transaction does not commit the entry is evicted again.
  *
+ * Readers fill the cache with SET NX, so a slow reader holding on old DB snapshot can never overwrite a newer value published by a writer.
+ * A deleted or never-existing row is a cached as a short-lived missing marker.
  * @param <ID>
  * @param <V>
  */
