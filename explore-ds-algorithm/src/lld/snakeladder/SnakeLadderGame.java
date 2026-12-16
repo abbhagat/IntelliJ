@@ -3,6 +3,7 @@ package lld.snakeladder;
 import java.util.*;
 
 class Player {
+
   String name;
   int position;
 
@@ -22,7 +23,7 @@ class Game {
 
   private Game(Builder builder) {
     players = builder.players;
-    snakes = builder.snakes;
+    snakes  = builder.snakes;
     ladders = builder.ladders;
   }
 

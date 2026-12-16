@@ -31,7 +31,11 @@ public class CacheMetrics {
   }
 
   public void write(String cache, String result) {
-    meterRegistry.counter("app.cache.lookups", "cache", cache, "result", result).increment();
+    meterRegistry.counter("app.cache.writes", "cache", cache, "result", result).increment();
+  }
+
+  public void write(String cache, String op, String result) {
+    meterRegistry.counter("app.cache.writes", "cache", cache, "op", op, "result", result).increment();
   }
 
   public void breakerTransition(String to) {

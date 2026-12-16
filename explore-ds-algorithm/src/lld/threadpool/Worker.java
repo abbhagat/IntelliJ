@@ -1,14 +1,12 @@
 package lld.threadpool;
 
+import lombok.AllArgsConstructor;
 import java.util.concurrent.BlockingQueue;
 
+@AllArgsConstructor
 class Worker extends Thread {
 
   private final BlockingQueue<Runnable> queue;
-
-  public Worker(BlockingQueue<Runnable> queue) {
-    this.queue = queue;
-  }
 
   @Override
   public void run() {

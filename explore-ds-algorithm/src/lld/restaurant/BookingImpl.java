@@ -11,7 +11,7 @@ public class BookingImpl {
 
   public static void main(String[] args) throws Exception {
 
-    Reservation reservation = new Reservation();
+    Reservation reservation       = new Reservation();
     BookingService bookingService = new BookingService(reservation);
 
     Table table1 = new Table("1", 5, AVAILABLE);
@@ -24,7 +24,7 @@ public class BookingImpl {
     final int TOTAL_TABLE = tables.length;
 
     LocalDateTime start = LocalDateTime.of(2026, 7, 25, 19, 0);
-    LocalDateTime end = LocalDateTime.of(2026, 7, 25, 20, 0);
+    LocalDateTime end   = LocalDateTime.of(2026, 7, 25, 20, 0);
 
     ExecutorService executor = Executors.newFixedThreadPool(5);
     // 10 customers are trying to book the 5 available tables

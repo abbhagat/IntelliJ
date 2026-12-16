@@ -2,7 +2,6 @@ package lld.vendingmachine;
 
 import lombok.Getter;
 import lombok.Setter;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -10,7 +9,11 @@ import java.util.Map;
 @Setter
 public class Inventory {
 
-  private final Map<String, Item> inventory = new HashMap<>();
+  private final Map<String, Item> inventory;
+
+  public Inventory() {
+    inventory = new HashMap<>();
+  }
 
   public void addProduct(Product product, int quantity) {
     inventory.put(product.name(), new Item(product, quantity));
