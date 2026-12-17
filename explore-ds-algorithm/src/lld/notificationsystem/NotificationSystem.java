@@ -6,11 +6,11 @@ public class NotificationSystem {
 
     Notification notification = new Notification("1", "abhinawb", "Email Notification");
 
-    NotificationChannel emailChannel1       = new EmailNotification();
-    NotificationChannel emailChannel2       = new EmailNotification();
-    NotificationChannel smsChannel          = new SmsNotification();
-    NotificationChannel pushChannel         = new PushNotification();
-    NotificationChannel whatsAppChannel     = new WhatsAppNotification();
+    NotificationChannel emailChannel1       = new Email();
+    NotificationChannel emailChannel2       = new Email();
+    NotificationChannel smsChannel          = new Sms();
+    NotificationChannel pushChannel         = new Push();
+    NotificationChannel whatsAppChannel     = new WhatsApp();
 
     NotificationService notificationService = new NotificationService(5);
 

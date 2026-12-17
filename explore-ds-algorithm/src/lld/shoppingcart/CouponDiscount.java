@@ -1,14 +1,12 @@
 package lld.shoppingcart;
 
+import lombok.AllArgsConstructor;
 import java.util.List;
 
+@AllArgsConstructor
 public class CouponDiscount implements DiscountStrategy {
 
   private final List<Integer> coupons;
-
-  public CouponDiscount(List<Integer> coupons) {
-    this.coupons = coupons;
-  }
 
   @Override
   public double applyDiscount(double amount) {

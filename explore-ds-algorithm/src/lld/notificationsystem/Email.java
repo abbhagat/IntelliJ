@@ -1,6 +1,6 @@
 package lld.notificationsystem;
 
-public class EmailNotification implements NotificationChannel {
+class Email implements NotificationChannel {
 
   @Override
   public boolean send(Notification notification) {

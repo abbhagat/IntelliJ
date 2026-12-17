@@ -14,9 +14,10 @@ public class Worker implements Runnable {
   public void run() {
     while (!Thread.currentThread().isInterrupted()) {
       try {
-        System.out.println(Thread.currentThread().getName() + " trying to get connection...");
+        String currentThread = Thread.currentThread().getName();
+        System.out.println(currentThread + " trying to get connection...");
         Connection connection = connectionPool.get();  // blocks if none available
-        System.out.println(Thread.currentThread().getName() + " acquired connection: " + connection);
+        System.out.println(currentThread + " acquired connection: " + connection);
         // Simulate DB work
         Thread.sleep(1000);
         connectionPool.put(connection);   // return the connection back to thread pool

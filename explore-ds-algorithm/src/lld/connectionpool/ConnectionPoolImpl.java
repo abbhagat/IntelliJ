@@ -7,16 +7,24 @@ import java.util.concurrent.TimeUnit;
 
 public class ConnectionPoolImpl {
 
-  @SuppressWarnings("ResultOfMethodCallIgnored")
   public static void main(String[] args) throws SQLException, InterruptedException {
     ConnectionPool connectionPool   = new ConnectionPool(5);
     ExecutorService executorService = Executors.newFixedThreadPool(10);
-    for (int i = 1; i <= 10; i++) {
-      Runnable task = new Worker(connectionPool, i);
-      executorService.submit(task);
+    try {
+      for (int i = 1; i <= 10; i++) {
+        Runnable task = new Worker(connectionPool, i);
+        executorService.submit(task);
+      }
+    } finally {
+      executorService.shutdown();
+      if (!executorService.awaitTermination(10, TimeUnit.SECONDS)) {
+        System.out.println("Workers did not terminate in 10 seconds");
+        executorService.shutdownNow();
+        if (!executorService.awaitTermination(5, TimeUnit.SECONDS)) {
+          System.out.println("Workers are still running");
+        }
+      }
+      connectionPool.stop();
     }
-    executorService.shutdown();
-    executorService.awaitTermination(1, TimeUnit.MINUTES); // Blocks until all tasks have completed execution after a shutdown request, or the timeout occurs, or the current thread is interrupted, whichever happens first.
-    connectionPool.stop();
   }
 }
