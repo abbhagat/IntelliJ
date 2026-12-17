@@ -64,6 +64,21 @@ public class JobScheduler {
     }
   }
 
+  // Execute job
+  private void execute(Job job) {
+    executorService.submit(() -> {
+      try {
+        Runnable task = job.getTask();
+        task.run();
+        synchronized (lock) {
+          job.setStatus(JobStatus.COMPLETED);
+        }
+      } catch (Exception e) {
+        retry(job);
+      }
+    });
+  }
+
   // Schedule
   public void schedule(Job job) {
     synchronized (lock) {
@@ -114,21 +129,6 @@ public class JobScheduler {
       Job job = runningJobs.get(jobId);
       return job == null ? null : job.getStatus();
     }
-  }
-
-  // Execute job
-  private void execute(Job job) {
-    executorService.submit(() -> {
-      try {
-        Runnable task = job.getTask();
-        task.run();
-        synchronized (lock) {
-          job.setStatus(JobStatus.COMPLETED);
-        }
-      } catch (Exception e) {
-        retry(job);
-      }
-    });
   }
 
   // Retry failed job
