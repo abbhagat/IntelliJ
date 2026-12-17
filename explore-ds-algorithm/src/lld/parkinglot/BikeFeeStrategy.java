@@ -8,6 +8,6 @@ public class BikeFeeStrategy implements FeeStrategy {
   @Override
   public double calculate(long parkDuration) {
     long hours = TimeUnit.MILLISECONDS.toHours(parkDuration);
-    return max(1, hours) * 50;
+    return max(1, hours) * 20;
   }
 }

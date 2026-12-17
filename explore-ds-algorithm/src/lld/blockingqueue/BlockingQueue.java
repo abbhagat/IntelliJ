@@ -5,7 +5,7 @@ import java.util.Queue;
 
 // peek() retrieves head of the queue element and returns null if the queue is empty
 // if the queue is empty -> remove() throws an exception whereas poll() returns null
-class BlockingQueue<E> {
+class BlockingQueue<E> implements IBlockingQueue<E> {
 
   private final Queue<E> q;
   private final int maxSize;

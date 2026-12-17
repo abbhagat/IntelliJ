@@ -1,15 +1,14 @@
 package lld.atm;
 
+import lombok.RequiredArgsConstructor;
+
+@RequiredArgsConstructor
 public class ATM {
 
   private final BankService bankService;
   private Card card;
   private Account account;
   private ATMState state = ATMState.IDLE;
-
-  public ATM(BankService bankService) {
-    this.bankService = bankService;
-  }
 
   public void insertCard(Card card) {
     if (state != ATMState.IDLE) {
