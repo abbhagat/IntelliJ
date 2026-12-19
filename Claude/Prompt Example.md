@@ -533,20 +533,20 @@ At completion, provide a summary of all
 changes and test results.
 
 ----------------------------------------------------------------------------------------------------------------------------------------
-4. How should you use these prompts in your daily development?
+1. How should you use these prompts in your daily development?
    Here is the workflow I recommend:
    Agentic engineering workflow
 
-1. Understand : Ask the agent to explore the codebase and understand the architecture.
-2. Plan : Ask it to identify impacted modules and propose an implementation plan.
-3. Challenge : Ask it to identify edge cases, design weaknesses and production risks.
-4. Implement : Allow it to modify the actual source files within the approved scope.
-5. Validate :  Ask it to execute unit tests, integration tests and relevant build commands.
-6. Review : Ask it to review its own changes and identify potential defects.
-7. Document : Ask it to update technical documentation and summarize the changes.
+2. Understand : Ask the agent to explore the codebase and understand the architecture.
+3. Plan : Ask it to identify impacted modules and propose an implementation plan.
+4. Challenge : Ask it to identify edge cases, design weaknesses and production risks.
+5. Implement : Allow it to modify the actual source files within the approved scope.
+6. Validate :  Ask it to execute unit tests, integration tests and relevant build commands.
+7. Review : Ask it to review its own changes and identify potential defects.
+8. Document : Ask it to update technical documentation and summarize the changes.
 
 ----------------------------------------------------------------------------------------------------------------------------------------
-5. Five important rules for an agentic engineer
+1. Five important rules for an agentic engineer
    Rule	Why it matters
    Never blindly trust generated code AI can introduce subtle bugs.
    Ask for a plan before implementation	Prevents unnecessary changes.
@@ -555,7 +555,7 @@ changes and test results.
    Control agent permissions.
    Prevents unintended destructive operations.
 ----------------------------------------------------------------------------------------------------------------------------------------
-6.                                        My recommendation: Master these skills
+1.                                        My recommendation: Master these skills
    For a Lead/Staff Engineer aspiring to become an Agentic Engineer, I would prioritize:
     - Repository-level understanding – AI must understand existing enterprise codebase.
     - Agentic debugging – Root cause analysis across multiple services.
