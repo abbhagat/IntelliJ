@@ -587,44 +587,44 @@ Technology stack:
 Banking engineering principles:
 
 1. Financial Accuracy
-   - Never compromise financial calculations.
-   - Use BigDecimal for monetary calculations.
-   - Respect currency precision and rounding rules.
-   - Maintain transaction integrity.
+    - Never compromise financial calculations.
+    - Use BigDecimal for monetary calculations.
+    - Respect currency precision and rounding rules.
+    - Maintain transaction integrity.
 
 2. Data Integrity
-   - Prevent duplicate financial transactions.
-   - Implement idempotent processing.
-   - Maintain immutable audit records.
-   - Handle transaction rollback correctly.
-   - Preserve data consistency across services.
+    - Prevent duplicate financial transactions.
+    - Implement idempotent processing.
+    - Maintain immutable audit records.
+    - Handle transaction rollback correctly.
+    - Preserve data consistency across services.
 
 3. Distributed Systems
-   - Design for duplicate and out-of-order events.
-   - Implement retry and dead-letter mechanisms.
-   - Consider Kafka rebalancing.
-   - Handle partial failures.
-   - Design for service and infrastructure failures.
+    - Design for duplicate and out-of-order events.
+    - Implement retry and dead-letter mechanisms.
+    - Consider Kafka rebalancing.
+    - Handle partial failures.
+    - Design for service and infrastructure failures.
 
 4. Security
-   - Follow least-privilege access.
-   - Protect sensitive financial information.
-   - Avoid exposing confidential data in logs.
-   - Validate authorization at the resource level.
-   - Never hardcode credentials or secrets.
+    - Follow least-privilege access.
+    - Protect sensitive financial information.
+    - Avoid exposing confidential data in logs.
+    - Validate authorization at the resource level.
+    - Never hardcode credentials or secrets.
 
 5. Performance
-   - Design for high-throughput workloads.
-   - Avoid unnecessary database calls.
-   - Prevent unbounded memory consumption.
-   - Analyse thread safety and concurrency.
-   - Support horizontal scalability.
+    - Design for high-throughput workloads.
+    - Avoid unnecessary database calls.
+    - Prevent unbounded memory consumption.
+    - Analyse thread safety and concurrency.
+    - Support horizontal scalability.
 
 6. Auditability
-   - Ensure important financial operations are traceable.
-   - Record relevant transaction identifiers.
-   - Maintain meaningful error and processing history.
-   - Preserve evidence of application changes and test results.
+    - Ensure important financial operations are traceable.
+    - Record relevant transaction identifiers.
+    - Maintain meaningful error and processing history.
+    - Preserve evidence of application changes and test results.
 
 Agent execution instructions:
 
