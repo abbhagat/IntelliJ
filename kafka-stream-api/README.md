@@ -3,7 +3,7 @@ they generate from one input record and whether they allow changing the key.
 
 Let's understand using a very simple example.
 
-1. map() – One input produces one output
+1. map() – One input produces one output.
    Suppose your Kafka topic contains:
                Key	    Value
                101	    John
@@ -16,14 +16,31 @@ Let's understand using a very simple example.
                John	    JOHN
                David	DAVID
 
-
 Important:
 - One input record produces exactly one output record.
 - You can change both key and value.
 - You can also change their data types.
 
+2. mapValues() – One input produces one output.
+   Suppose your Kafka topic contains:
+   Key	    Value
+   101	    John
+   102	    David
+   You want to convert names to uppercase and change the key to the name itself.
+   KStream<String, String> result = stream.mapValues((readOnlyKey, value) -> value.toUpperCase());
 
-2. flatMap() – One input produces multiple outputs
+   Output:
+   Key	    Value
+   101	    JOHN
+   102	    DAVID
+
+Important:
+- One input record produces exactly one output record.
+- You can change only value.
+- You can also change value data types.
+- 
+
+3. flatMap() – One input produces multiple outputs
    Suppose your Kafka topic contains:
                  Key	    Value
                  101	    John
