@@ -9,7 +9,7 @@ public record TotalRevenue(String locationId, Integer runningOrderCount, BigDeci
   }
 
   public TotalRevenue calculateTotalRevenue(String locationId, Order order) {
-    int newOrderCount = this.runningOrderCount + 1;
+    int newOrderCount     = this.runningOrderCount + 1;
     BigDecimal newRevenue = this.runningRevenue.add(order.totalAmount());
     return new TotalRevenue(locationId, newOrderCount, newRevenue);
   }

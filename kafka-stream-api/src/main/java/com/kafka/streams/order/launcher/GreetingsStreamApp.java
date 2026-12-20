@@ -34,12 +34,12 @@ public class GreetingsStreamApp {
 
   public static void main(String[] args) {
     Topology greetingsTopology = GreetingsTopology.buildGreetingsTopology();
-    KafkaStreams kafkaStreams = new KafkaStreams(greetingsTopology, properties);
+    KafkaStreams kafkaStreams  = new KafkaStreams(greetingsTopology, properties);
     Runtime.getRuntime().addShutdownHook(new Thread(kafkaStreams::close));  // Release all resources and close the stream gracefully
     try {
       kafkaStreams.start();
     } catch (Exception e) {
-      log.error("Exception in starting stream {}", e.getMessage());
+      log.error("Exception in starting the stream {}", e.getMessage());
     }
   }
 }

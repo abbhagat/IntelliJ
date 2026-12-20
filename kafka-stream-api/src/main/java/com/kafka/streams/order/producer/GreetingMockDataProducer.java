@@ -33,7 +33,7 @@ public class GreetingMockDataProducer {
   private static void publishEnglishGreetings() {
     for (int i = 0; i < englishGreetings.size(); i++) {
       try {
-        Greeting greeting = englishGreetings.get(i);
+        Greeting greeting   = englishGreetings.get(i);
         String greetingJSON = objectMapper.writeValueAsString(greeting);
         RecordMetadata recordMetaData = publishMessageSync(GREETING_TOPIC, "E" + i, greetingJSON);
         log.info("Published the Greetings message : {} ", recordMetaData);
@@ -46,7 +46,7 @@ public class GreetingMockDataProducer {
   private static void publishSpanishGreetings() {
     for (int i = 0; i < spanishGreetings.size(); i++) {
       try {
-        Greeting greeting = spanishGreetings.get(i);
+        Greeting greeting   = spanishGreetings.get(i);
         String greetingJSON = objectMapper.writeValueAsString(greeting);
         RecordMetadata recordMetaData = publishMessageSync(GREETING_SPANISH_TOPIC, "S" + i, greetingJSON);
         log.info("Published the Greetings message : {} ", recordMetaData);
