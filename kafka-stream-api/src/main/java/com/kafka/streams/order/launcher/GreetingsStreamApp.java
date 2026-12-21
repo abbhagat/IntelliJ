@@ -33,7 +33,7 @@ public class GreetingsStreamApp {
   }
 
   public static void main(String[] args) {
-    Topology greetingsTopology = GreetingsTopology.buildGreetingsTopology();
+    Topology greetingsTopology = GreetingsTopology.buildTopology();
     KafkaStreams kafkaStreams  = new KafkaStreams(greetingsTopology, properties);
     Runtime.getRuntime().addShutdownHook(new Thread(kafkaStreams::close));  // Release all resources and close the stream gracefully
     try {

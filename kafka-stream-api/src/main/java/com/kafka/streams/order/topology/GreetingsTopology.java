@@ -7,10 +7,8 @@ import org.apache.kafka.common.serialization.Serdes;
 import org.apache.kafka.streams.KeyValue;
 import org.apache.kafka.streams.StreamsBuilder;
 import org.apache.kafka.streams.Topology;
-import org.apache.kafka.streams.kstream.Consumed;
-import org.apache.kafka.streams.kstream.KStream;
-import org.apache.kafka.streams.kstream.Printed;
-import org.apache.kafka.streams.kstream.Produced;
+import org.apache.kafka.streams.kstream.*;
+
 import java.util.List;
 import java.util.stream.Collectors;
 import static com.kafka.streams.order.launcher.TopicUtil.*;
@@ -28,11 +26,11 @@ public class GreetingsTopology {
     KStream<String, String> greetingSpanish = streamsBuilder.stream(GREETING_SPANISH_TOPIC);  // Default Serdes in effect
     greetingSpanish.print(Printed.<String, String>toSysOut().withLabel("greetingSpanish"));
 
-    KStream<String, String> mergedStream = greetingStream.merge(greetingSpanish);
+    KStream<String, String> mergedStream = greetingStream.merge(greetingSpanish, Named.as("modifiedStream")); // No need for Serdes here
 
     KStream<String, String> modifiedStream = mergedStream
                                                .filter((key, value) -> value.length() > 5)
-                                               .peek((key, value) -> log.info("Key : {} Value : {}", key, value))
+                                               .peek((readOnlyKey, readOnlyValue) -> log.info("Key : {} Value : {}", readOnlyKey, readOnlyValue))
                                                .flatMapValues((readOnlyKey, value) -> {  // to create multiple events for a single key
                                                    List<String> newValues = List.of(value.split(""));
                                                    List<String> result    = newValues.stream()
