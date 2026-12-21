@@ -37,7 +37,9 @@ public class OrdersTopology {
         .branch(generalPredicate, Branched.withConsumer(generalOrderStream -> {
           generalOrderStream.print(Printed.<String, Order>toSysOut().withLabel("General Orders Stream"));
           // Publish the general orders to a separate topic for further processing or analysis
-          generalOrderStream.to("general-orders", Produced.with(Serdes.String(), SerdesFactory.getSerdes(Order.class)));
+          // generalOrderStream.to("general-orders", Produced.with(Serdes.String(), SerdesFactory.getSerdes(Order.class)));
+          // Publish the revenue details to a separate topic for further processing or analysis
+          publishRevenueToTopic(generalOrderStream, "general-orders");
           // Aggregate the general orders by locationId and count them, storing the result in a state store
           aggregateOrderCount(generalOrderStream, "general-orders-count");
           // Aggregate the general orders by time window of 15 sec
@@ -50,7 +52,9 @@ public class OrdersTopology {
         .branch(restaurantPredicate, Branched.withConsumer(restaurantOrderStream -> {
           restaurantOrderStream.print(Printed.<String, Order>toSysOut().withLabel("Restaurant Orders Stream"));
           // Publish the restaurant orders to a separate topic for further processing or analysis
-          restaurantOrderStream.to("restaurant-orders", Produced.with(Serdes.String(), SerdesFactory.getSerdes(Order.class)));
+          // restaurantOrderStream.to("restaurant-orders", Produced.with(Serdes.String(), SerdesFactory.getSerdes(Order.class)));
+          // Publish the revenue details to a separate topic for further processing or analysis
+          publishRevenueToTopic(restaurantOrderStream, "restaurant-orders");
           // Aggregate the restaurant orders by locationId and count them, storing the result in a state store
           aggregateOrderCount(restaurantOrderStream, "restaurant-orders-count");
           // Aggregate the general orders by time window of 15 sec

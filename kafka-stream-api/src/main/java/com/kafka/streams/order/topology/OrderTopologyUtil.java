@@ -9,6 +9,8 @@ import org.apache.kafka.streams.KeyValue;
 import org.apache.kafka.streams.kstream.*;
 import org.apache.kafka.streams.state.KeyValueStore;
 import org.apache.kafka.streams.state.WindowStore;
+
+import java.math.BigDecimal;
 import java.time.Duration;
 import static com.kafka.streams.order.util.Util.printLocalDateTimes;
 
@@ -18,17 +20,22 @@ public class OrderTopologyUtil {
   private static final Initializer<TotalRevenue> TOTAL_REVENUE_INITIALIZER;
   private static final Aggregator<String, Order, TotalRevenue> TOTAL_REVENUE_AGGREGATOR;
   private static final ValueJoiner<TotalRevenue, Store, TotalRevenueWithAddress> TOTAL_REVENUE_WITH_ADDRESS_VALUE_JOINER;
-  private static final ValueJoiner<Long, Store, TotalCountWithAddress> TOTAL_COUNT_WITH_ADDRESS_VALUE_JOINER;
+  public static final ValueMapper<Order, Revenue> REVENUE_VALUE_MAPPER;
 
   static {
     TOTAL_REVENUE_INITIALIZER               = TotalRevenue::new;
     TOTAL_REVENUE_AGGREGATOR                = (key, value, totalRevenue) -> totalRevenue.calculateTotalRevenue(key, value);
     TOTAL_REVENUE_WITH_ADDRESS_VALUE_JOINER = TotalRevenueWithAddress::new;
-    TOTAL_COUNT_WITH_ADDRESS_VALUE_JOINER   = TotalCountWithAddress::new;
+    REVENUE_VALUE_MAPPER                    = order -> new Revenue(order.locationId(), order.totalAmount());
   }
 
   private OrderTopologyUtil() {
     // private constructor to prevent instantiation
+  }
+
+  public static void publishRevenueToTopic(KStream<String, Order> orderStream, String topicName) {
+    orderStream.mapValues((readOnlyKey, order) -> REVENUE_VALUE_MAPPER.apply(order))
+               .to("general-orders", Produced.with(Serdes.String(), SerdesFactory.getSerdes(Revenue.class)));
   }
 
   public static void aggregateOrderCount(KStream<String, Order> orderStream, String stateStore) {

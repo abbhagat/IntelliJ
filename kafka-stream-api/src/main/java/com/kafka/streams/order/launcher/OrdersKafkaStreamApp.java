@@ -18,9 +18,10 @@ public class OrdersKafkaStreamApp {
   private static final Properties config = new Properties();
 
   static {
-    config.put(StreamsConfig.APPLICATION_ID_CONFIG, "orders-app");
+    config.put(StreamsConfig.APPLICATION_ID_CONFIG, "orders-app");  // App id = Kafka Consumer Group ID
     config.put(StreamsConfig.BOOTSTRAP_SERVERS_CONFIG, BROKER_LIST);
     config.put(StreamsConfig.DEFAULT_TIMESTAMP_EXTRACTOR_CLASS_CONFIG, OrderTimeStampExtractor.class);
+    config.put(StreamsConfig.NUM_STREAM_THREADS_CONFIG, Runtime.getRuntime().availableProcessors());  // No of stream threads = No of Cores in the machine
     config.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, LATEST);
 
     TopicUtil.createTopics(config, List.of(TopicUtil.ORDERS, TopicUtil.STORES));
