@@ -8,7 +8,7 @@ import java.util.Map;
 
 // Thrown when we have issues connecting to Kafka topic while writing the aggregated data to the output topic.
 @Slf4j
-public class StreamsProductionErrorHandler implements ProductionExceptionHandler {
+public class StreamsProductionExceptionHandler implements ProductionExceptionHandler {
 
   @Override
   public Response handleError(ErrorHandlerContext context, ProducerRecord<byte[], byte[]> record, Exception exception) {

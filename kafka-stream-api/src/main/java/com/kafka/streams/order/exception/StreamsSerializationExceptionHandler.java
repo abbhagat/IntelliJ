@@ -7,6 +7,8 @@ import org.apache.kafka.streams.errors.ProductionExceptionHandler;
 
 import java.util.Map;
 
+// Thrown when transformed record in Kafka Stream App is too big to be published or Transient Error while publishing
+// record to the Kafka Topic meaning the cluster is down, or it could be a re-balance happening.
 @Slf4j
 public class StreamsSerializationExceptionHandler implements ProductionExceptionHandler {
 
