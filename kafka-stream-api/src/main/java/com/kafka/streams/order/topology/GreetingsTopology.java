@@ -64,7 +64,18 @@ public class GreetingsTopology {
     KStream<String, Greeting> mergedStream = greetingStream.merge(greetingSpanish);
     mergedStream.print(Printed.<String, Greeting>toSysOut().withLabel("mergedStream"));
 
-    KStream<String, Greeting> modifiedStream = mergedStream.mapValues((readOnlyKey, value) -> new Greeting(value.message().toUpperCase(), value.timestamp()));
+    KStream<String, Greeting> modifiedStream = mergedStream.mapValues((readOnlyKey, value) -> {
+      if ("Transient Error".equals(value.message())) {
+        try {
+          throw new IllegalStateException("Transient Error");
+        } catch (Exception e) {
+          log.error("Exception in {} ", e.getMessage());
+          return null;
+        }
+      }
+      return new Greeting(value.message().toUpperCase(), value.timestamp());
+    }).filter((key, value) -> key != null && value != null);
+
     modifiedStream.print(Printed.<String, Greeting>toSysOut().withLabel("modifiedStream"));
 
     modifiedStream.to(GREETING_UPPERCASE_TOPIC, Produced.with(Serdes.String(), SerdesFactory.getSerdes(Greeting.class)));

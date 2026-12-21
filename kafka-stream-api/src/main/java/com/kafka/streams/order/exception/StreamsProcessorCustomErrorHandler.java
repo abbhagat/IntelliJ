@@ -11,14 +11,13 @@ public class StreamsProcessorCustomErrorHandler implements StreamsUncaughtExcept
   public StreamThreadExceptionResponse handle(Throwable exception) {
     log.error("Exception in the Application : {} ", exception.getMessage(), exception);
     if (exception instanceof StreamsException) {
-      var cause = exception.getCause();
+      Throwable cause = exception.getCause();
       if (cause.getMessage().equals("Transient Error")) {
-        //return StreamThreadExceptionResponse.REPLACE_THREAD;
-        return StreamThreadExceptionResponse.SHUTDOWN_CLIENT;
+        // return StreamThreadExceptionResponse.REPLACE_THREAD;  // provides a new thread for that error, constant retry that failed message until it becomes available
+        return StreamThreadExceptionResponse.SHUTDOWN_CLIENT;   //  Shutdown that particular thread that causes the problem
       }
     }
     log.error("Shutdown the client");
-    //return StreamThreadExceptionResponse.SHUTDOWN_CLIENT;
-    return StreamThreadExceptionResponse.SHUTDOWN_APPLICATION;
+    return StreamThreadExceptionResponse.SHUTDOWN_APPLICATION; // Shutdown the whole application. If two tasks are there both will be shutdown.
   }
 }
