@@ -12,6 +12,9 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.List;
 
+import static com.kafka.streams.order.model.OrderType.GENERAL;
+import static com.kafka.streams.order.model.OrderType.RESTAURANT;
+
 @Slf4j
 public class Util {
 
@@ -40,9 +43,9 @@ public class Util {
                                                         new OrderLineItem("Pizza", 2, new BigDecimal("12.00")),
                                                         new OrderLineItem("Coffee", 1, new BigDecimal("3.00"))
                                                       );
-    Order order1 = new Order(123, "store_99", new BigDecimal("27.00"), OrderType.RESTAURANT, generalOrderItems,    LocalDateTime.parse("2023-01-06T18:50:21"));
-    Order order2 = new Order(543, "store_99", new BigDecimal("15.00"), OrderType.RESTAURANT, restaurantOrderItems, LocalDateTime.parse("2023-01-06T18:50:21"));
-    Order order3 = new Order(543, "store_99", new BigDecimal("15.00"), OrderType.RESTAURANT, restaurantOrderItems, LocalDateTime.parse("2023-01-06T18:50:22"));
+    Order order1 = new Order(123, "store_99", new BigDecimal("27.00"), RESTAURANT, generalOrderItems,    LocalDateTime.parse("2023-01-06T18:50:21"));
+    Order order2 = new Order(543, "store_99", new BigDecimal("15.00"), RESTAURANT, restaurantOrderItems, LocalDateTime.parse("2023-01-06T18:50:21"));
+    Order order3 = new Order(543, "store_99", new BigDecimal("15.00"), RESTAURANT, restaurantOrderItems, LocalDateTime.parse("2023-01-06T18:50:22"));
     return List.of(order1, order2, order3);
   }
 
@@ -58,10 +61,10 @@ public class Util {
                                                       );
 
     //LocalDateTime.now(ZoneId.of("UTC"))
-    Order order1 = new Order(12345, "store_1234", new BigDecimal("27.00"), OrderType.GENERAL,    generalOrderItems,    LocalDateTime.now());
-    Order order2 = new Order(54321, "store_1234", new BigDecimal("15.00"), OrderType.RESTAURANT, restaurantOrderItems, LocalDateTime.now());
-    Order order3 = new Order(12345, "store_4567", new BigDecimal("27.00"), OrderType.GENERAL,    generalOrderItems,    LocalDateTime.now());
-    Order order4 = new Order(12345, "store_4567", new BigDecimal("27.00"), OrderType.RESTAURANT, restaurantOrderItems, LocalDateTime.now());
+    Order order1 = new Order(12345, "store_1234", new BigDecimal("27.00"), GENERAL,    generalOrderItems,    LocalDateTime.now());
+    Order order2 = new Order(54321, "store_1234", new BigDecimal("15.00"), RESTAURANT, restaurantOrderItems, LocalDateTime.now());
+    Order order3 = new Order(12345, "store_4567", new BigDecimal("27.00"), GENERAL,    generalOrderItems,    LocalDateTime.now());
+    Order order4 = new Order(12345, "store_4567", new BigDecimal("27.00"), RESTAURANT, restaurantOrderItems, LocalDateTime.now());
     return List.of(order1, order2, order3, order4);
   }
 
