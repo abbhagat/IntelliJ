@@ -57,6 +57,7 @@ public class GlobalKTableStreamApp {
       }
     } catch (Exception e) {
       log.error("Exception while running Kafka Streams", e);
+      kafkaStreams.close();
     }
   }
 }
