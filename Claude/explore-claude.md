@@ -130,7 +130,7 @@ CLAUDE.md file -> the contents of the files gets loaded on every conversation or
 
 to create CLAUDE.md file -> /init  max 200 lines
 
-What programmers have to write :- workflows/constraints/DB Connection/What to avoid/ RUles to follow/deployment target/naming convention
+What programmers have to write :- workflows/constraints/DB Connection/What to avoid/ Rules to follow/deployment target/naming convention
 
 Contents :- 
 
@@ -172,3 +172,19 @@ CLAUDE.md and Memory.md both are same for Claude code.
 Memory.md is created by Claude. User can also create memory.
 Based on our discussion update the memory.md file. Use INR for currency and not USD.
 
+Basic Structure of Spec Documents
+
+1. Problem Statement
+2. Functional Requirements
+3. API Contracts(input, output,data shapes)
+4. Input Output Behaviour
+5. Constraints
+6. Validations
+7. Edge Cases and Error Handling
+8. Acceptance Criteria
+   9. Tech stack to be used
+
+                                                 Spec Drive WorkFlow 
+
+                         Spec  -> Review -> Design -> Review -> Tasks -> Build -> Validate
+                      [What & Why]                              (JIRA)
