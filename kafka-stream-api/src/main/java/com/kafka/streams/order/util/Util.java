@@ -24,6 +24,7 @@ public class Util {
 
   public static final String BROKER_LIST  = "localhost:9092,localhost:9094,localhost:9096";
   public static final String LATEST       = "latest";
+  public static final String EARLIEST     = "earliest";
   public static ObjectMapper objectMapper = new ObjectMapper().registerModule(new JavaTimeModule()).configure(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS, false);
 
   public static List<Store> getStoresList() {

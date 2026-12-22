@@ -18,6 +18,7 @@ public class TopicUtil {
   public static final String ORDERS                   = "orders";
   public static final String STORES                   = "stores";
   public static final String WORDS                    = "words";
+  public static final String GLOBAL_WORDS             = "global_words";
   private static final int numPartitions              = 3;
   private static final short replicationFactor        = 3;
 

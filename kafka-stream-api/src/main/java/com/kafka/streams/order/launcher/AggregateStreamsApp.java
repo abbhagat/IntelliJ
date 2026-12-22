@@ -7,9 +7,10 @@ import org.apache.kafka.common.serialization.Serdes;
 import org.apache.kafka.streams.KafkaStreams;
 import org.apache.kafka.streams.StreamsConfig;
 import org.apache.kafka.streams.Topology;
-
+import java.util.List;
 import java.util.Properties;
-
+import static com.kafka.streams.order.launcher.TopicUtil.GLOBAL_WORDS;
+import static com.kafka.streams.order.launcher.TopicUtil.WORDS;
 import static com.kafka.streams.order.util.Util.BROKER_LIST;
 import static com.kafka.streams.order.util.Util.LATEST;
 
@@ -26,7 +27,7 @@ public class AggregateStreamsApp {
     config.put(StreamsConfig.DEFAULT_VALUE_SERDE_CLASS_CONFIG, Serdes.StringSerde.class);
     config.put(StreamsConfig.COMMIT_INTERVAL_MS_CONFIG, 5000);
 
-    TopicUtil.createTopic(config, TopicUtil.WORDS);
+    TopicUtil.createTopics(config, List.of(WORDS, GLOBAL_WORDS));
   }
 
   public static void main(String[] args) {

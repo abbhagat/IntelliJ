@@ -23,7 +23,7 @@ public class OrdersTopology {
 
   public static Topology buildTopology() {
     // Create a KTable for the stores topic to maintain the latest state of each store, keyed by storeId, for joining with the orders stream
-    KTable<String, Store> storeKTable = streamsBuilder.table(STORES, Consumed.with(Serdes.String(), SerdesFactory.getSerdes(Store.class)));
+    KTable<String, Store> storeKTable = streamsBuilder.table(STORES, Consumed.with(Serdes.String(), SerdesFactory.getSerdes(Store.class)), Materialized.as("order-store"));
     storeKTable.toStream().print(Printed.<String, Store>toSysOut().withLabel("Stores Topic KTable"));
 
     KStream<String, Order> ordersKStream = streamsBuilder.stream(ORDERS, Consumed.with(Serdes.String(), SerdesFactory.getSerdes(Order.class)));
