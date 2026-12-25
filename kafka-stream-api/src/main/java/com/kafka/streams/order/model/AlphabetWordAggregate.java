@@ -12,6 +12,8 @@ public record AlphabetWordAggregate(String key, Set<String> valueSet, int runnin
   }
 
   public AlphabetWordAggregate updateNewEvents(String key, String value) {
-    return null;
+    int newRunningCount = this.runningCount + 1;
+    valueSet.add(value);
+    return new AlphabetWordAggregate(key, valueSet, newRunningCount);
   }
 }
