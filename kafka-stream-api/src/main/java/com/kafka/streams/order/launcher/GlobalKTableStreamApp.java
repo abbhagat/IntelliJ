@@ -27,6 +27,7 @@ public class GlobalKTableStreamApp {
     config.put(StreamsConfig.STATE_DIR_CONFIG, "C:\\kafka-streams-global-state-store");
   }
 
+  @SuppressWarnings("BusyWait")
   public static void main(String[] args) {
     Topology topology         = GlobalKTableTopology.buildTopology();
     KafkaStreams kafkaStreams = new KafkaStreams(topology, config);
@@ -43,8 +44,8 @@ public class GlobalKTableStreamApp {
       log.info("Kafka Streams is RUNNING");
 
       // Query GlobalKTable state store
-      QueryableStoreType<ReadOnlyKeyValueStore<String, String>> queryableStoreType     = QueryableStoreTypes.keyValueStore();
-      StoreQueryParameters<ReadOnlyKeyValueStore<String, String>> globalStoreQueryParameters = StoreQueryParameters.fromNameAndType("word-global-store", QueryableStoreTypes.keyValueStore());
+      QueryableStoreType<ReadOnlyKeyValueStore<String, String>> queryableStoreType = QueryableStoreTypes.keyValueStore();
+      StoreQueryParameters<ReadOnlyKeyValueStore<String, String>> globalStoreQueryParameters = StoreQueryParameters.fromNameAndType("word-global-store", queryableStoreType);
       ReadOnlyKeyValueStore<String, String> globalStateStore = kafkaStreams.store(globalStoreQueryParameters);
       log.info("Value of Key KEY_A {} ", globalStateStore.get("KEY_A"));  // Fetch a specific key
 

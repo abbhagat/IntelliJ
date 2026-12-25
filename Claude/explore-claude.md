@@ -182,7 +182,7 @@ Basic Structure of Spec Documents
 6. Validations
 7. Edge Cases and Error Handling
 8. Acceptance Criteria
-   9. Tech stack to be used
+9. Tech stack to be used
 
                                                  Spec Drive WorkFlow 
 

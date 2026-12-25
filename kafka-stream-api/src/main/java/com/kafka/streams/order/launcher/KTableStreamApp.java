@@ -25,6 +25,7 @@ public class KTableStreamApp {
     config.put(StreamsConfig.BOOTSTRAP_SERVERS_CONFIG, BROKER_LIST);
     config.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, EARLIEST);
     config.put(StreamsConfig.STATE_DIR_CONFIG, "C:\\kafka-streams-state-store"); // icacls C:\kafka-streams-state-store /grant "%USERNAME%":(OI)(CI)F /T
+    config.put(StreamsConfig.STATESTORE_CACHE_MAX_BYTES_CONFIG, "10000");
   }
 
   public static void main(String[] args) {
